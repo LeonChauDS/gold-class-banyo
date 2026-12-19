@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import services from '../data/services.json';
+import { bookHref } from '../data/business';
+---
+
+<BaseLayout
+  title="Services & Prices"
+  description="Gold Class Banyo price list: acrylic and BIAB extensions from $85, gel manicures from $55, pedicures, removals and nail art."
+>
+  <section class="section section--white center">
+    <div class="container">
+      <p class="eyebrow">What we offer</p>
+      <h1 style="margin-bottom: 18px;">Services &amp; prices</h1>
+      <p class="lead">Every treatment uses premium products and unhurried technique. Book the service that fits your day.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 60px;">
+    <div class="container menu">
+      {services.categories.map((cat) => (
+        <div class="menu__group">
+          <h2>{cat.name}{cat.from && <span class="menu__from"> from</span>}</h2>
+          <ul>
+            {cat.items.map((item) => (
+              <li>
+                <span>{item.name}</span>
+                <span class="menu__dots" aria-hidden="true"></span>
+                <span class="menu__price">{item.price}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <div class="container center">
+      <p class="menu__note">{services.note}</p>
+      <a class="btn btn--dark" href={bookHref}>Book now</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2px;
+    background: var(--line);
+    padding: 0;
+    margin-bottom: 48px;
+  }
+  .menu__group { background: var(--white); padding: 36px 32px; }
+  .menu__group h2 { font-size: 26px; font-weight: 600; margin-bottom: 18px; }
+  .menu__from { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--quiet); }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  li { display: flex; align-items: baseline; gap: 8px; font-size: 15px; }
+  .menu__dots { flex: 1; border-bottom: 1px dotted #c8bfb0; transform: translateY(-4px); }
+  .menu__price { font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--gold-dark); white-space: nowrap; }
+  .menu__note { font-size: 14px; color: var(--quiet); margin: 0 0 32px; }
+  @media (max-width: 760px) { .menu { grid-template-columns: 1fr; } }
+</style>

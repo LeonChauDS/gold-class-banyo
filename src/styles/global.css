@@ -1,0 +1,147 @@
+/* Gold Class Banyo design tokens, taken from the approved mock-up. */
+:root {
+  --ink: #2a2622;
+  --cream: #faf6f0;
+  --white: #ffffff;
+  --gold: #c9a24b;
+  --gold-light: #ddb662;
+  --gold-dark: #7a5e2e;
+  --muted: #5a5148;
+  --quiet: #6f665b;
+  --line: #ede6da;
+  --on-dark: #e5ddcf;
+  --on-dark-quiet: #b8af9f;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Manrope', system-ui, sans-serif;
+  --max: 1200px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img { max-width: 100%; height: auto; display: block; }
+::selection { background: var(--gold); color: var(--ink); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.container { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
+.section { padding: 100px 0; }
+.section--white { background: var(--white); }
+.section--dark { background: var(--ink); color: var(--cream); }
+.center { text-align: center; }
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin: 0 0 16px;
+}
+.section--dark .eyebrow { color: var(--gold); }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; margin: 0; }
+h1 { font-size: clamp(40px, 6vw, 68px); }
+h2 { font-size: clamp(32px, 4vw, 42px); }
+h3 { font-size: 24px; font-weight: 600; }
+.lead { font-size: 18px; color: var(--muted); max-width: 520px; }
+.center .lead { margin-left: auto; margin-right: auto; }
+.section--dark .lead { color: var(--on-dark); }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 16px 34px;
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--dark { background: var(--ink); color: var(--cream); }
+.btn--dark:hover { background: var(--gold); color: var(--ink); }
+.btn--outline { border-color: var(--ink); color: var(--ink); }
+.btn--outline:hover { border-color: var(--gold-dark); color: var(--gold-dark); }
+.btn--gold { background: var(--gold); color: var(--ink); font-weight: 800; padding: 20px 52px; font-size: 14px; letter-spacing: 1.2px; }
+.btn--gold:hover { background: var(--gold-light); }
+
+.text-link {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 4px;
+}
+.text-link:hover { color: var(--gold-dark); }
+
+/* Card grid with hairline dividers, as in the mock-up */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2px;
+  background: var(--line);
+}
+.card { background: var(--white); padding: 40px 32px; }
+.card h3 { margin-bottom: 10px; }
+.card p { font-size: 14px; color: var(--muted); margin: 0; }
+
+/* Split layout: image + text side by side, stacks on phones */
+.split { display: flex; flex-wrap: wrap; align-items: center; gap: 60px; }
+.split > * { flex: 1 1 380px; min-width: 0; }
+.split img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+
+/* Photo grid */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.photo-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+/* Dark call-to-action band */
+.cta { text-align: center; }
+.cta h2 { color: var(--white); margin-bottom: 20px; font-weight: 600; }
+.cta p { color: var(--on-dark); max-width: 600px; margin: 0 auto 36px; }
+
+/* Sticky "Book now" bar on phones only */
+.mobile-book {
+  display: none;
+}
+@media (max-width: 760px) {
+  .section { padding: 72px 0; }
+  .container { padding: 0 20px; }
+  .mobile-book {
+    display: block;
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 60;
+    text-align: center;
+    padding: 16px 24px;
+    box-shadow: 0 8px 24px rgba(42, 38, 34, 0.35);
+  }
+  body { padding-bottom: 88px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-up { animation: fadeUp 0.8s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+}

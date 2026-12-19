@@ -1,0 +1,110 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-icon.png';
+import { bookHref } from '../data/business';
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/services/', label: 'Services' },
+  { href: '/gallery/', label: 'Gallery' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+];
+const path = Astro.url.pathname;
+---
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="/" aria-label="Gold Class Nails Banyo home">
+      <Image src={logo} alt="" width={84} height={60} class="nav__logo" loading="eager" />
+      <span>Banyo</span>
+    </a>
+
+    <!-- Desktop menu -->
+    <nav class="nav__desktop" aria-label="Main">
+      {links.map((l) => (
+        <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
+      ))}
+      <a class="btn btn--dark nav__book" href={bookHref}>Book now</a>
+    </nav>
+
+    <!-- Phone menu: a native disclosure, works without JavaScript -->
+    <details class="nav__mobile">
+      <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
+      <nav aria-label="Mobile">
+        {links.map((l) => (
+          <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
+        ))}
+        <a class="btn btn--dark nav__book" href={bookHref}>Book now</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 246, 240, 0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(42, 38, 34, 0.08);
+  }
+  .nav__inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 12px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .nav__brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav__brand span { font-family: var(--serif); font-size: 22px; font-weight: 600; }
+  .nav__logo { height: 42px; width: auto; }
+
+  nav a:not(.btn) {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  nav a:not(.btn):hover,
+  nav a[aria-current='page'] { color: var(--gold-dark); }
+
+  .nav__desktop { display: flex; align-items: center; gap: 30px; }
+  .nav__book { padding: 12px 24px; }
+  .nav__mobile { display: none; }
+
+  @media (max-width: 900px) {
+    .nav__inner { padding: 10px 20px; }
+    .nav__desktop { display: none; }
+    .nav__mobile { display: block; }
+    .nav__mobile summary {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+      list-style: none;
+    }
+    .nav__mobile summary::-webkit-details-marker { display: none; }
+    .nav__mobile summary span { display: block; height: 2px; width: 24px; background: var(--ink); margin: 0 auto; }
+    .nav__mobile nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--cream);
+      border-bottom: 1px solid var(--line);
+      padding: 8px 20px 20px;
+    }
+    .nav__mobile nav a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .nav__mobile .nav__book { margin-top: 16px; text-align: center; }
+  }
+</style>

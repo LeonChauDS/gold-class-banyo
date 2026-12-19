@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { business, bookHref } from '../data/business';
+import { heroPhoto, gallery } from '../data/gallery';
+
+const signature = [
+  { name: 'Gel Manicure', text: 'Long-lasting shellac / gel polish with our full manicure treatment.', price: 'from $55' },
+  { name: 'BIAB / Builder Gel', text: 'Strong, natural-looking builder gel full sets, refills and overlays.', price: 'from $75' },
+  { name: 'Nail Art', text: 'Hand-drawn French tips, ombre, chrome, gems and custom designs.', price: 'from $10' },
+];
+---
+
+<BaseLayout
+  title={business.shortName}
+  description="Boutique nail salon in Banyo, Brisbane. Gel manicures, pedicures, BIAB, acrylic extensions and nail art. Book online."
+>
+  <section class="hero container">
+    <div class="hero__text fade-up">
+      <p class="eyebrow">Banyo · Brisbane</p>
+      <h1>Nails, done<br />the <em>Gold Class</em> way.</h1>
+      <p class="lead">A boutique manicure &amp; pedicure salon bringing meticulous craft and a calm, upscale experience to Banyo.</p>
+      <div class="hero__actions">
+        <a class="btn btn--dark" href={bookHref}>Book an appointment</a>
+        <a class="btn btn--outline" href="/services/">View services</a>
+      </div>
+    </div>
+    <div class="hero__photo">
+      <Image src={heroPhoto.src} alt={heroPhoto.alt} widths={[480, 800, 1120]} sizes="(max-width: 900px) 100vw, 560px" loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container">
+      <div class="center" style="margin-bottom: 56px;">
+        <p class="eyebrow">What we offer</p>
+        <h2>Signature services</h2>
+      </div>
+      <div class="card-grid" style="margin-bottom: 40px;">
+        {signature.map((s) => (
+          <div class="card">
+            <h3>{s.name}</h3>
+            <p>{s.text}</p>
+            <p class="price">{s.price}</p>
+          </div>
+        ))}
+      </div>
+      <p class="center"><a class="text-link" href="/services/">View full price list →</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="center" style="margin-bottom: 48px;">
+        <p class="eyebrow">The work</p>
+        <h2>From the gallery</h2>
+      </div>
+      <div class="photo-grid" style="margin-bottom: 44px;">
+        {gallery.slice(0, 4).map((p) => (
+          <Image src={p.src} alt={p.alt} widths={[300, 600]} sizes="(max-width: 760px) 50vw, 280px" />
+        ))}
+      </div>
+      <p class="center"><a class="text-link" href="/gallery/">View full gallery →</a></p>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container split">
+      <Image src={gallery[3].src} alt={gallery[3].alt} widths={[480, 800]} sizes="(max-width: 900px) 100vw, 560px" />
+      <div>
+        <p class="eyebrow">About us</p>
+        <h2 style="margin-bottom: 22px;">Part of the Gold Class family</h2>
+        <p class="lead" style="margin: 0 0 26px;">Gold Class Banyo is a place to be looked after: a boutique nail salon built for beauty, relaxation and a little bit of self-care, right in the heart of Banyo.</p>
+        <a class="text-link" href="/about/">Our story →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark cta">
+    <div class="container">
+      <h2>Ready for your next appointment?</h2>
+      <p>Book online or give us a call. Walk-ins welcome, bookings recommended.</p>
+      <a class="btn btn--gold" href={bookHref}>Book now</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px;
+    min-height: 80vh;
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  .hero__text { flex: 1 1 420px; }
+  .hero__text h1 { margin-bottom: 26px; }
+  .hero__text em { font-style: italic; color: var(--gold-dark); }
+  .hero__text .lead { margin: 0 0 36px; }
+  .hero__actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .hero__photo { flex: 1 1 420px; }
+  .hero__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .price { font-family: var(--serif); font-size: 20px !important; font-weight: 600; color: var(--gold-dark) !important; margin-top: 16px !important; }
+</style>

@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-icon.png';
+import { business, phoneText } from '../data/business';
+
+const socials = [
+  { label: 'Instagram', short: 'IG', href: business.social.instagram },
+  { label: 'Facebook', short: 'FB', href: business.social.facebook },
+  { label: 'TikTok', short: 'TT', href: business.social.tiktok },
+].filter((s) => s.href);
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__about">
+        <div class="footer__brand">
+          <Image src={logo} alt="" width={70} height={50} class="footer__logo" />
+          <span>{business.shortName}</span>
+        </div>
+        <p>{business.tagline}</p>
+      </div>
+      <div>
+        <p class="footer__heading">Explore</p>
+        <ul>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/gallery/">Gallery</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/book/">Book now</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__heading">Visit</p>
+        <ul>
+          <li>{business.address.street}, {business.address.suburb} {business.address.state} {business.address.postcode}</li>
+          <li><a href={`tel:${business.phoneE164}`}>{phoneText}</a></li>
+          <li><a href={`mailto:${business.email}`}>{business.email}</a></li>
+        </ul>
+        {socials.length > 0 && (
+          <div class="footer__social">
+            {socials.map((s) => <a href={s.href} aria-label={s.label} rel="noopener" target="_blank">{s.short}</a>)}
+          </div>
+        )}
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© {year} {business.shortName}. All rights reserved.</span>
+      <span>Part of the Gold Class Nails family</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--ink); color: var(--on-dark); padding: 56px 0 40px; font-size: 14px; }
+  .footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .footer__top > div { flex: 1 1 180px; }
+  .footer__about { flex: 2 1 280px !important; }
+  .footer__brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .footer__brand span { font-family: var(--serif); font-size: 19px; color: var(--cream); }
+  .footer__logo { height: 36px; width: auto; }
+  .footer__about p { color: var(--on-dark-quiet); max-width: 320px; margin: 0; }
+  .footer__heading { font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  a { text-decoration: none; }
+  a:hover { color: var(--gold); }
+  .footer__social { display: flex; gap: 12px; margin-top: 16px; }
+  .footer__social a {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+  }
+  .footer__bottom {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    padding-top: 24px; font-size: 13px; color: var(--on-dark-quiet);
+  }
+</style>

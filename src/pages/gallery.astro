@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { gallery, heroPhoto } from '../data/gallery';
+import { bookHref } from '../data/business';
+
+const photos = [heroPhoto, ...gallery];
+---
+
+<BaseLayout
+  title="Gallery"
+  description="Recent nail sets from Gold Class Banyo: French tips, chrome, stiletto and almond shapes, hand-drawn nail art."
+>
+  <section class="section center" style="padding-bottom: 48px;">
+    <div class="container">
+      <p class="eyebrow">The work</p>
+      <h1 style="margin-bottom: 18px;">Gallery</h1>
+      <p class="lead">A look at recent sets from the salon. Bring a photo of a look you love and we'll make it yours.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="photo-grid">
+        {photos.map((p) => (
+          <Image src={p.src} alt={p.alt} widths={[300, 600]} sizes="(max-width: 760px) 50vw, 380px" />
+        ))}
+      </div>
+      <p class="center" style="margin-top: 56px;"><a class="btn btn--dark" href={bookHref}>Book your set</a></p>
+    </div>
+  </section>
+</BaseLayout>

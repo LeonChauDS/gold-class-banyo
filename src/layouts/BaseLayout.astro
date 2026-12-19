@@ -1,0 +1,92 @@
+---
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/manrope/400.css';
+import '@fontsource/manrope/600.css';
+import '@fontsource/manrope/700.css';
+import '@fontsource/manrope/800.css';
+import '../styles/global.css';
+import NavBar from '../components/NavBar.astro';
+import Footer from '../components/Footer.astro';
+import { business, bookHref } from '../data/business';
+
+interface Props {
+  title: string;
+  description: string;
+  hideMobileBook?: boolean;
+}
+
+const { title, description, hideMobileBook = false } = Astro.props;
+const fullTitle = title === business.shortName ? `${business.name} | Nail Salon in Banyo, Brisbane` : `${title} | ${business.shortName}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og-image.jpg', Astro.site);
+
+const localBusiness = {
+  '@context': 'https://schema.org',
+  '@type': 'NailSalon',
+  name: business.name,
+  url: business.url,
+  image: ogImage.href,
+  telephone: business.phoneE164,
+  email: business.email,
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: business.address.street,
+    addressLocality: business.address.suburb,
+    addressRegion: business.address.state,
+    postalCode: business.address.postcode,
+    addressCountry: 'AU',
+  },
+  openingHours: business.hours.map((h) => h.schema).filter(Boolean),
+  sameAs: Object.values(business.social).filter(Boolean),
+};
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#2a2622" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_AU" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <NavBar />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    {!hideMobileBook && <a class="btn btn--gold mobile-book" href={bookHref}>Book now</a>}
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 8px 16px;
+    z-index: 100;
+  }
+  .skip-link:focus { left: 8px; }
+</style>

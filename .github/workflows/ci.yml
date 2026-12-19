@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chromium
+
+      # Same suite as the pre-push hook: type check, build, HTML, links, Playwright.
+      - run: npm test
+
+      - run: npm run test:lighthouse
+
+      # Release gate: only on pull requests into main (the live site).
+      - name: Launch readiness (no placeholders)
+        if: github.event_name == 'pull_request' && github.base_ref == 'main'
+        run: npm run test:launch
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7

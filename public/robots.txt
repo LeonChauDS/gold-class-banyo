@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://goldclassbanyo.com.au/sitemap-index.xml
