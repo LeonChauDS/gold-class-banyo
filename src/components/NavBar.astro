@@ -1,13 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/logo-icon.png';
+import logo from '../assets/logo-banyo.png';
 import { bookHref } from '../data/business';
 
 const links = [
   { href: '/', label: 'Home' },
+  { href: '/about/', label: 'About' },
   { href: '/services/', label: 'Services' },
   { href: '/gallery/', label: 'Gallery' },
-  { href: '/about/', label: 'About' },
   { href: '/contact/', label: 'Contact' },
 ];
 const path = Astro.url.pathname;
@@ -15,9 +15,8 @@ const path = Astro.url.pathname;
 
 <header class="nav">
   <div class="nav__inner">
-    <a class="nav__brand" href="/" aria-label="Gold Class Nails Banyo home">
-      <Image src={logo} alt="" width={84} height={60} class="nav__logo" loading="eager" />
-      <span>Banyo</span>
+    <a class="nav__brand" href="/" aria-label="Gold Class Nails Banyo, home">
+      <Image src={logo} alt="Gold Class Nails Banyo" width={200} height={58} class="nav__logo" loading="eager" />
     </a>
 
     <!-- Desktop menu -->
@@ -25,7 +24,7 @@ const path = Astro.url.pathname;
       {links.map((l) => (
         <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
       ))}
-      <a class="btn btn--dark nav__book" href={bookHref}>Book now</a>
+      <a class="btn btn--yellow nav__book" href={bookHref} aria-current={path === bookHref ? 'page' : undefined}>Booking</a>
     </nav>
 
     <!-- Phone menu: a native disclosure, works without JavaScript -->
@@ -35,7 +34,7 @@ const path = Astro.url.pathname;
         {links.map((l) => (
           <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
         ))}
-        <a class="btn btn--dark nav__book" href={bookHref}>Book now</a>
+        <a class="btn btn--yellow nav__book" href={bookHref}>Booking</a>
       </nav>
     </details>
   </div>
@@ -43,42 +42,58 @@ const path = Astro.url.pathname;
 
 <style>
   .nav {
+    background: rgba(254, 247, 240, 0.96);
+    backdrop-filter: blur(6px);
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(250, 246, 240, 0.94);
-    backdrop-filter: blur(6px);
-    border-bottom: 1px solid rgba(42, 38, 34, 0.08);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s var(--ease);
   }
   .nav__inner {
     max-width: var(--max);
     margin: 0 auto;
-    padding: 12px 32px;
+    padding: 16px 32px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
   }
-  .nav__brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-  .nav__brand span { font-family: var(--serif); font-size: 22px; font-weight: 600; }
-  .nav__logo { height: 42px; width: auto; }
+  .nav__brand { display: block; line-height: 0; }
+  .nav__logo { height: 46px; width: auto; display: block; }
 
   nav a:not(.btn) {
     text-decoration: none;
     font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.4px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
     text-transform: uppercase;
+    text-underline-offset: 6px;
   }
   nav a:not(.btn):hover,
-  nav a[aria-current='page'] { color: var(--gold-dark); }
+  nav a:not(.btn)[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 1px; }
+  .nav__book { text-decoration: none; }
+  .nav__book[aria-current='page'] { background: var(--yellow-hover); }
 
-  .nav__desktop { display: flex; align-items: center; gap: 30px; }
-  .nav__book { padding: 12px 24px; }
+  .nav__desktop { display: flex; align-items: center; gap: 40px; }
+  .nav__desktop .nav__book {
+    min-width: 0;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+  }
   .nav__mobile { display: none; }
 
+  @media (max-width: 1060px) {
+    .nav__desktop { gap: 28px; }
+  }
+
   @media (max-width: 900px) {
+    .nav { border-bottom-color: var(--line); }
     .nav__inner { padding: 10px 20px; }
+    .nav__logo { height: 36px; }
     .nav__desktop { display: none; }
     .nav__mobile { display: block; }
     .nav__mobile summary {
@@ -92,7 +107,7 @@ const path = Astro.url.pathname;
       list-style: none;
     }
     .nav__mobile summary::-webkit-details-marker { display: none; }
-    .nav__mobile summary span { display: block; height: 2px; width: 24px; background: var(--ink); margin: 0 auto; }
+    .nav__mobile summary span { display: block; height: 1.5px; width: 24px; background: var(--ink); margin: 0 auto; }
     .nav__mobile nav {
       position: absolute;
       top: 100%;
@@ -105,6 +120,6 @@ const path = Astro.url.pathname;
       padding: 8px 20px 20px;
     }
     .nav__mobile nav a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--line); }
-    .nav__mobile .nav__book { margin-top: 16px; text-align: center; }
+    .nav__mobile .nav__book { margin-top: 16px; }
   }
 </style>

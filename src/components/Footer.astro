@@ -1,85 +1,132 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/logo-icon.png';
-import { business, phoneText } from '../data/business';
+import logo from '../assets/logo-banyo.png';
+import { business, bookHref, phoneText } from '../data/business';
 
-const socials = [
-  { label: 'Instagram', short: 'IG', href: business.social.instagram },
-  { label: 'Facebook', short: 'FB', href: business.social.facebook },
-  { label: 'TikTok', short: 'TT', href: business.social.tiktok },
-].filter((s) => s.href);
+const a = business.address;
 const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
-  <div class="container">
-    <div class="footer__top">
-      <div class="footer__about">
-        <div class="footer__brand">
-          <Image src={logo} alt="" width={70} height={50} class="footer__logo" />
-          <span>{business.shortName}</span>
-        </div>
-        <p>{business.tagline}</p>
-      </div>
-      <div>
-        <p class="footer__heading">Explore</p>
-        <ul>
-          <li><a href="/services/">Services</a></li>
-          <li><a href="/gallery/">Gallery</a></li>
-          <li><a href="/about/">About</a></li>
-          <li><a href="/contact/">Contact</a></li>
-          <li><a href="/book/">Book now</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="footer__heading">Visit</p>
-        <ul>
-          <li>{business.address.street}, {business.address.suburb} {business.address.state} {business.address.postcode}</li>
-          <li><a href={`tel:${business.phoneE164}`}>{phoneText}</a></li>
-          <li><a href={`mailto:${business.email}`}>{business.email}</a></li>
-        </ul>
-        {socials.length > 0 && (
-          <div class="footer__social">
-            {socials.map((s) => <a href={s.href} aria-label={s.label} rel="noopener" target="_blank">{s.short}</a>)}
-          </div>
+  <div class="container footer__grid">
+    <div class="footer__col" data-reveal>
+      <Image src={logo} alt="Gold Class Nails Banyo" width={180} height={52} class="footer__logo" />
+      <p>{a.street},<br />{a.suburb} {a.state} {a.postcode}<br />Australia</p>
+      <p>
+        <a href={`mailto:${business.email}`}>{business.email}</a><br />
+        <a href={`tel:${business.phoneE164}`}>{phoneText}</a>
+      </p>
+    </div>
+
+    <div class="footer__col" data-reveal style="--delay: 100ms">
+      <p class="footer__heading">Opening hours</p>
+      <table class="footer__hours">
+        <tbody>
+          {business.hours.map((h) => <tr><th scope="row">{h.short}:</th><td>{h.shortTime}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer__col footer__actions" data-reveal style="--delay: 200ms">
+      <a class="btn btn--yellow" href={bookHref}>Book now</a>
+      <div class="footer__social">
+        {business.social.facebook && (
+          <a href={business.social.facebook} aria-label="Facebook" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2" /><path d="M13.3 19v-6.2h2.1l.3-2.4h-2.4V8.9c0-.7.2-1.2 1.2-1.2h1.3V5.6c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H8.6v2.4h2.1V19h2.6z" fill="#fff" /></svg>
+          </a>
+        )}
+        {business.social.instagram && (
+          <a href={business.social.instagram} aria-label="Instagram" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#E1306C" /><rect x="6.5" y="6.5" width="11" height="11" rx="3.2" fill="none" stroke="#fff" stroke-width="1.5" /><circle cx="12" cy="12" r="2.7" fill="none" stroke="#fff" stroke-width="1.5" /><circle cx="15.4" cy="8.6" r="0.8" fill="#fff" /></svg>
+          </a>
+        )}
+        {business.social.tiktok && (
+          <a href={business.social.tiktok} aria-label="TikTok" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#111" /><path d="M14.2 6.5c.3 1.4 1.2 2.3 2.6 2.4v1.9c-.9 0-1.8-.3-2.6-.8v3.9c0 2-1.6 3.6-3.6 3.6S7 15.9 7 13.9s1.6-3.6 3.6-3.6h.4v2c-.1 0-.3-.1-.4-.1-.9 0-1.6.7-1.6 1.6s.7 1.6 1.6 1.6 1.6-.7 1.6-1.6V6.5h2z" fill="#fff" /></svg>
+          </a>
         )}
       </div>
     </div>
-    <div class="footer__bottom">
-      <span>© {year} {business.shortName}. All rights reserved.</span>
-      <span>Part of the Gold Class Nails family</span>
+
+    <div class="footer__col footer__map" data-reveal style="--delay: 300ms">
+      {business.mapEmbedUrl && (
+        <button class="map-facade" type="button" data-map-src={business.mapEmbedUrl} aria-label="Show map of Gold Class Nails Banyo">
+          <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#d9483b" /></svg>
+          <span class="map-facade__name">Gold Class Nails Banyo</span>
+          <span class="map-facade__addr">Banyo Retail Centre, 221 Tufnell Rd</span>
+          <span class="map-facade__cta">Show map</span>
+        </button>
+      )}
     </div>
   </div>
+  <p class="footer__copy">© {year} Gold Class Nails Banyo. All rights reserved. Part of the Gold Class Nails family.</p>
 </footer>
 
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-map-src]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = btn.dataset.mapSrc!;
+      frame.title = 'Map showing Gold Class Nails Banyo';
+      frame.referrerPolicy = 'no-referrer-when-downgrade';
+      btn.replaceWith(frame);
+    });
+  });
+</script>
+
 <style>
-  .footer { background: var(--ink); color: var(--on-dark); padding: 56px 0 40px; font-size: 14px; }
-  .footer__top {
-    display: flex;
-    flex-wrap: wrap;
+  .footer { background: var(--cream); padding: 120px 0 40px; font-size: 14px; position: relative; }
+  .footer__grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 0.9fr 1.1fr;
     gap: 40px;
-    padding-bottom: 36px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    align-items: start;
   }
-  .footer__top > div { flex: 1 1 180px; }
-  .footer__about { flex: 2 1 280px !important; }
-  .footer__brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-  .footer__brand span { font-family: var(--serif); font-size: 19px; color: var(--cream); }
-  .footer__logo { height: 36px; width: auto; }
-  .footer__about p { color: var(--on-dark-quiet); max-width: 320px; margin: 0; }
-  .footer__heading { font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; }
-  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-  a { text-decoration: none; }
-  a:hover { color: var(--gold); }
-  .footer__social { display: flex; gap: 12px; margin-top: 16px; }
-  .footer__social a {
-    width: 38px; height: 38px; border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 700;
+  .footer__logo { height: 40px; width: auto; margin-bottom: 26px; }
+  .footer__col p { margin: 0 0 18px; }
+  .footer__col a { text-decoration: none; }
+  .footer__col a:hover { text-decoration: underline; }
+  .footer__heading { font-size: 17px; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 14px !important; }
+  .footer__hours { border-collapse: collapse; }
+  .footer__hours th { text-align: left; font-weight: 400; padding: 1px 18px 1px 0; }
+  .footer__hours td { padding: 1px 0; }
+  .footer__actions { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .footer__social { display: flex; gap: 14px; }
+  .footer__social a { line-height: 0; transition: transform 0.3s var(--ease); }
+  .footer__social a:hover { transform: translateY(-2px); }
+  /* Map card: the real Google map (about 1 MB) loads only when tapped, keeping every page fast. */
+  .map-facade {
+    width: 100%;
+    aspect-ratio: 1 / 1.05;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font: inherit;
+    color: var(--ink);
+    background:
+      linear-gradient(rgba(193, 184, 175, 0.55), rgba(193, 184, 175, 0.55)),
+      repeating-linear-gradient(35deg, transparent 0 22px, rgba(254, 247, 240, 0.9) 22px 26px),
+      repeating-linear-gradient(-55deg, transparent 0 38px, rgba(254, 247, 240, 0.7) 38px 41px),
+      #d8d0c6;
+    transition: transform 0.3s var(--ease);
   }
-  .footer__bottom {
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-    padding-top: 24px; font-size: 13px; color: var(--on-dark-quiet);
+  .map-facade:hover { transform: translateY(-2px); }
+  .map-facade__name { font-weight: 600; font-size: 14px; }
+  .map-facade__addr { font-size: 12px; color: var(--muted); }
+  .map-facade__cta { margin-top: 8px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; text-decoration: underline; }
+  .footer__map :global(iframe) { width: 100%; aspect-ratio: 1 / 1.05; border: 0; border-radius: 4px; }
+  .footer__copy { text-align: center; font-size: 12px; color: var(--muted); margin: 70px 0 0; padding: 0 20px; }
+  @media (max-width: 960px) {
+    .footer__grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .footer { padding-top: 90px; }
+    .footer__grid { grid-template-columns: 1fr; }
+    .footer__actions { align-items: flex-start; }
   }
 </style>

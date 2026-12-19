@@ -1,11 +1,8 @@
 ---
-import '@fontsource/cormorant-garamond/500.css';
-import '@fontsource/cormorant-garamond/600.css';
-import '@fontsource/cormorant-garamond/500-italic.css';
-import '@fontsource/manrope/400.css';
-import '@fontsource/manrope/600.css';
-import '@fontsource/manrope/700.css';
-import '@fontsource/manrope/800.css';
+import '@fontsource/gilda-display/400.css';
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/500.css';
+import '@fontsource/instrument-sans/600.css';
 import '../styles/global.css';
 import NavBar from '../components/NavBar.astro';
 import Footer from '../components/Footer.astro';
@@ -55,7 +52,7 @@ const localBusiness = {
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#2a2622" />
+    <meta name="theme-color" content="#fef7f0" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={business.name} />
@@ -74,7 +71,10 @@ const localBusiness = {
       <slot />
     </main>
     <Footer />
-    {!hideMobileBook && <a class="btn btn--gold mobile-book" href={bookHref}>Book now</a>}
+    {!hideMobileBook && <a class="btn btn--yellow mobile-book" href={bookHref}>Book now</a>}
+    <script>
+      import '../scripts/motion.ts';
+    </script>
   </body>
 </html>
 
@@ -83,7 +83,7 @@ const localBusiness = {
     position: absolute;
     left: -9999px;
     top: 8px;
-    background: var(--ink);
+    background: var(--dark);
     color: var(--cream);
     padding: 8px 16px;
     z-index: 100;
