@@ -141,20 +141,22 @@ h3 { font-size: 26px; }
 }
 
 /* ---------- Motion ---------- */
-/* Content floats up as it scrolls into view. Only applied when JavaScript runs
-   (the .js class), so the page still shows everything without it. */
-.js [data-reveal] {
+/* Content floats up as it scrolls into view. The script first marks everything already on
+   the first screen as visible (so it paints immediately, which keeps the page fast), then adds
+   .reveal-ready to hide only what is further down until it scrolls in. */
+.reveal-ready [data-reveal]:not(.is-visible) {
   opacity: 0;
   transform: translateY(40px);
+}
+.reveal-ready [data-reveal='fade']:not(.is-visible) { transform: none; }
+.reveal-ready [data-reveal] {
   transition: opacity 1s var(--ease), transform 1s var(--ease);
   transition-delay: var(--delay, 0ms);
 }
-.js [data-reveal].is-visible { opacity: 1; transform: none; }
-.js [data-reveal='fade'] { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .reveal-ready [data-reveal] { opacity: 1 !important; transform: none !important; transition: none; }
   [data-parallax],
   [data-fixed] { transform: none !important; }
 }

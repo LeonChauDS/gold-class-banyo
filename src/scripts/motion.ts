@@ -3,11 +3,11 @@
 
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// 1. Reveal: elements with data-reveal float up when they enter the screen.
-const revealEls = document.querySelectorAll<HTMLElement>('[data-reveal]');
-if (reduce || !('IntersectionObserver' in window)) {
-  revealEls.forEach((el) => el.classList.add('is-visible'));
-} else {
+// 1. Reveal: elements with data-reveal float up when they scroll into view.
+//    Whatever is already on the first screen is shown straight away (no waiting).
+const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+if (!reduce && 'IntersectionObserver' in window) {
+  const vh = window.innerHeight;
   const io = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
@@ -19,12 +19,11 @@ if (reduce || !('IntersectionObserver' in window)) {
     },
     { rootMargin: '0px 0px -4% 0px', threshold: 0 },
   );
-  // Anything already on screen when the page opens animates in straight away.
-  const vh = window.innerHeight;
-  revealEls.forEach((el) => {
-    if (el.getBoundingClientRect().top < vh) requestAnimationFrame(() => el.classList.add('is-visible'));
+  for (const el of revealEls) {
+    if (el.getBoundingClientRect().top < vh) el.classList.add('is-visible');
     else io.observe(el);
-  });
+  }
+  document.documentElement.classList.add('reveal-ready');
 }
 
 // 2. Fixed background: images with data-fixed stay still while the page scrolls over them,

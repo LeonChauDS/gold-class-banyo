@@ -93,6 +93,14 @@ test('photo carousel arrows move the slides', async ({ page }) => {
   await expect.poll(() => track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
 });
 
+test('footer map loads only when tapped (keeps pages fast)', async ({ page }) => {
+  await page.goto('/services/');
+  const footer = page.locator('footer');
+  await expect(footer.locator('iframe')).toHaveCount(0);
+  await footer.locator('[data-map-src]').click();
+  await expect(footer.locator('iframe')).toHaveAttribute('src', /maps\.google\.com/);
+});
+
 test('unknown page returns 404 with a way home', async ({ page }) => {
   const res = await page.goto('/does-not-exist/');
   expect(res?.status()).toBe(404);

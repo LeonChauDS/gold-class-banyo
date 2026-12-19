@@ -50,12 +50,29 @@ const year = new Date().getFullYear();
 
     <div class="footer__col footer__map" data-reveal style="--delay: 300ms">
       {business.mapEmbedUrl && (
-        <iframe src={business.mapEmbedUrl} title="Map showing Gold Class Nails Banyo" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <button class="map-facade" type="button" data-map-src={business.mapEmbedUrl} aria-label="Show map of Gold Class Nails Banyo">
+          <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#d9483b" /></svg>
+          <span class="map-facade__name">Gold Class Nails Banyo</span>
+          <span class="map-facade__addr">Banyo Retail Centre, 221 Tufnell Rd</span>
+          <span class="map-facade__cta">Show map</span>
+        </button>
       )}
     </div>
   </div>
   <p class="footer__copy">© {year} Gold Class Nails Banyo. All rights reserved. Part of the Gold Class Nails family.</p>
 </footer>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-map-src]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = btn.dataset.mapSrc!;
+      frame.title = 'Map showing Gold Class Nails Banyo';
+      frame.referrerPolicy = 'no-referrer-when-downgrade';
+      btn.replaceWith(frame);
+    });
+  });
+</script>
 
 <style>
   .footer { background: var(--cream); padding: 120px 0 40px; font-size: 14px; position: relative; }
@@ -77,7 +94,32 @@ const year = new Date().getFullYear();
   .footer__social { display: flex; gap: 14px; }
   .footer__social a { line-height: 0; transition: transform 0.3s var(--ease); }
   .footer__social a:hover { transform: translateY(-2px); }
-  .footer__map iframe { width: 100%; aspect-ratio: 1 / 1.05; border: 0; border-radius: 4px; background: var(--taupe); }
+  /* Map card: the real Google map (about 1 MB) loads only when tapped, keeping every page fast. */
+  .map-facade {
+    width: 100%;
+    aspect-ratio: 1 / 1.05;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font: inherit;
+    color: var(--ink);
+    background:
+      linear-gradient(rgba(193, 184, 175, 0.55), rgba(193, 184, 175, 0.55)),
+      repeating-linear-gradient(35deg, transparent 0 22px, rgba(254, 247, 240, 0.9) 22px 26px),
+      repeating-linear-gradient(-55deg, transparent 0 38px, rgba(254, 247, 240, 0.7) 38px 41px),
+      #d8d0c6;
+    transition: transform 0.3s var(--ease);
+  }
+  .map-facade:hover { transform: translateY(-2px); }
+  .map-facade__name { font-weight: 600; font-size: 14px; }
+  .map-facade__addr { font-size: 12px; color: var(--muted); }
+  .map-facade__cta { margin-top: 8px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; text-decoration: underline; }
+  .footer__map :global(iframe) { width: 100%; aspect-ratio: 1 / 1.05; border: 0; border-radius: 4px; }
   .footer__copy { text-align: center; font-size: 12px; color: var(--muted); margin: 70px 0 0; padding: 0 20px; }
   @media (max-width: 960px) {
     .footer__grid { grid-template-columns: 1fr 1fr; }
