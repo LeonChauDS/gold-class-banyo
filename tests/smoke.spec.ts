@@ -31,8 +31,21 @@ for (const path of pages) {
 
 test('Book now is visible above the fold', async ({ page, isMobile }) => {
   await page.goto('/');
-  const selector = isMobile ? '.mobile-book' : '.nav__desktop .nav__book';
+  const selector = isMobile ? '.mobile-book' : '.hero a[href="/book/"]';
   await expect(page.locator(selector)).toBeInViewport();
+});
+
+test('top menu has a Booking button on every page', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, 'desktop menu only');
+  for (const path of ['/', '/services/', '/contact/']) {
+    await page.goto(path);
+    await expect(page.locator('.nav__desktop a[href="/book/"]', { hasText: 'Booking' })).toBeVisible();
+  }
+});
+
+test('booking help text has a space before the call link', async ({ page }) => {
+  await page.goto('/book/');
+  await expect(page.locator('.fallback')).toContainText('not loading? Call');
 });
 
 test('mobile menu opens and links work', async ({ page, isMobile }) => {
@@ -61,6 +74,23 @@ test('booking area shows the Square widget or a clear fallback', async ({ page }
   if (!hasWidget) {
     await expect(booking).toContainText('call us');
   }
+});
+
+test('scroll animations reveal content', async ({ page }) => {
+  await page.goto('/');
+  const title = page.locator('.art h2');
+  await title.scrollIntoViewIfNeeded();
+  await expect(title).toHaveClass(/is-visible/);
+  await expect(title).toHaveCSS('opacity', '1', { timeout: 3000 });
+});
+
+test('photo carousel arrows move the slides', async ({ page }) => {
+  await page.goto('/');
+  const track = page.locator('[data-track]');
+  await track.scrollIntoViewIfNeeded();
+  await page.locator('[data-carousel]').hover();
+  await page.locator('[data-next]').click();
+  await expect.poll(() => track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
 });
 
 test('unknown page returns 404 with a way home', async ({ page }) => {

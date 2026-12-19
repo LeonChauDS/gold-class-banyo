@@ -1,19 +1,22 @@
-/* Gold Class Banyo design tokens, taken from the approved mock-up. */
+/* Gold Class Banyo design, matched to the approved Wix draft:
+   cream page, butter-yellow cards, taupe and dark-brown bands with torn-paper edges,
+   thin high-contrast serif headings, yellow pill buttons. */
 :root {
-  --ink: #2a2622;
-  --cream: #faf6f0;
-  --white: #ffffff;
-  --gold: #c9a24b;
-  --gold-light: #ddb662;
-  --gold-dark: #7a5e2e;
-  --muted: #5a5148;
-  --quiet: #6f665b;
-  --line: #ede6da;
-  --on-dark: #e5ddcf;
-  --on-dark-quiet: #b8af9f;
-  --serif: 'Cormorant Garamond', Georgia, serif;
-  --sans: 'Manrope', system-ui, sans-serif;
+  --cream: #fef7f0;
+  --butter: #feedaf;
+  --taupe: #c1b8af;
+  --brown: #8e694c;
+  --brown-text: #6b4c35;
+  --dark: #4a3c30;
+  --ink: #3e3730;
+  --muted: #5e554c;
+  --yellow: #f6d04d;
+  --yellow-hover: #f2c42a;
+  --line: rgba(62, 55, 48, 0.18);
+  --serif: 'Gilda Display', Georgia, serif;
+  --sans: 'Instrument Sans', system-ui, sans-serif;
   --max: 1200px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *,
@@ -31,117 +34,140 @@ body {
   overflow-x: hidden;
 }
 img { max-width: 100%; height: auto; display: block; }
-::selection { background: var(--gold); color: var(--ink); }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+::selection { background: var(--butter); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--brown); outline-offset: 3px; }
 
 .container { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
-.section { padding: 100px 0; }
-.section--white { background: var(--white); }
-.section--dark { background: var(--ink); color: var(--cream); }
+.section { padding: 110px 0; position: relative; }
+.section--taupe { background: var(--taupe); }
+.section--butter { background: var(--butter); }
+.section--dark { background: var(--dark); color: var(--cream); }
 .center { text-align: center; }
 
-.eyebrow {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: var(--gold-dark);
-  margin: 0 0 16px;
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin: 0;
 }
-.section--dark .eyebrow { color: var(--gold); }
+h1 { font-size: clamp(48px, 7vw, 88px); }
+h2 { font-size: clamp(36px, 4.6vw, 56px); }
+h3 { font-size: 26px; }
+.section-title { margin-bottom: 56px; }
 
-h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; margin: 0; }
-h1 { font-size: clamp(40px, 6vw, 68px); }
-h2 { font-size: clamp(32px, 4vw, 42px); }
-h3 { font-size: 24px; font-weight: 600; }
-.lead { font-size: 18px; color: var(--muted); max-width: 520px; }
-.center .lead { margin-left: auto; margin-right: auto; }
-.section--dark .lead { color: var(--on-dark); }
-
-/* Buttons */
-.btn {
-  display: inline-block;
-  padding: 16px 34px;
-  border-radius: 2px;
+.label {
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
+  font-weight: 500;
+  letter-spacing: 1.6px;
   text-transform: uppercase;
+  margin: 0 0 22px;
+}
+.lead { font-size: 17px; color: var(--muted); max-width: 460px; }
+.center .lead { margin-left: auto; margin-right: auto; }
+.section--dark .lead { color: rgba(254, 247, 240, 0.8); }
+
+/* Pill buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 999px;
   text-decoration: none;
-  border: 1px solid transparent;
-  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease), border-color 0.3s var(--ease);
 }
 .btn:hover { transform: translateY(-2px); }
-.btn--dark { background: var(--ink); color: var(--cream); }
-.btn--dark:hover { background: var(--gold); color: var(--ink); }
-.btn--outline { border-color: var(--ink); color: var(--ink); }
-.btn--outline:hover { border-color: var(--gold-dark); color: var(--gold-dark); }
-.btn--gold { background: var(--gold); color: var(--ink); font-weight: 800; padding: 20px 52px; font-size: 14px; letter-spacing: 1.2px; }
-.btn--gold:hover { background: var(--gold-light); }
-
-.text-link {
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.6px;
+.btn--yellow { background: var(--yellow); color: var(--ink); padding: 14px 30px; min-width: 150px; }
+.btn--yellow:hover { background: var(--yellow-hover); }
+.btn--outline {
+  border: 1px solid var(--ink);
+  padding: 11px 26px;
+  font-size: 13px;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
-  text-decoration: none;
-  border-bottom: 2px solid var(--gold);
-  padding-bottom: 4px;
 }
-.text-link:hover { color: var(--gold-dark); }
-
-/* Card grid with hairline dividers, as in the mock-up */
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 2px;
-  background: var(--line);
+.btn--outline:hover { background: var(--ink); color: var(--cream); }
+.btn--dark {
+  background: var(--dark);
+  color: var(--butter);
+  padding: 12px 34px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
-.card { background: var(--white); padding: 40px 32px; }
-.card h3 { margin-bottom: 10px; }
-.card p { font-size: 14px; color: var(--muted); margin: 0; }
+.btn--dark:hover { background: var(--ink); }
+.btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
 
-/* Split layout: image + text side by side, stacks on phones */
-.split { display: flex; flex-wrap: wrap; align-items: center; gap: 60px; }
+/* Butter cards ("Why Choose Us") */
+.cards-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px 36px; }
+.card {
+  background: var(--butter);
+  border-radius: 10px;
+  padding: 30px 32px 34px;
+}
+.card h3 { margin-bottom: 14px; font-size: 30px; }
+.card p { margin: 0; font-size: 15px; color: var(--ink); }
+
+/* Image + text split */
+.split { display: flex; flex-wrap: wrap; align-items: center; gap: 64px; }
 .split > * { flex: 1 1 380px; min-width: 0; }
-.split img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 
-/* Photo grid */
-.photo-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-}
-.photo-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+/* Photo frames that hide the parallax overflow */
+.frame { overflow: hidden; border-radius: 6px; }
+.frame img { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
 
-/* Dark call-to-action band */
-.cta { text-align: center; }
-.cta h2 { color: var(--white); margin-bottom: 20px; font-weight: 600; }
-.cta p { color: var(--on-dark); max-width: 600px; margin: 0 auto 36px; }
-
-/* Sticky "Book now" bar on phones only */
-.mobile-book {
-  display: none;
-}
+/* Sticky "Book now" pill on phones only */
+.mobile-book { display: none; }
 @media (max-width: 760px) {
-  .section { padding: 72px 0; }
+  .section { padding: 80px 0; }
   .container { padding: 0 20px; }
+  .section-title { margin-bottom: 40px; }
   .mobile-book {
-    display: block;
+    display: flex;
     position: fixed;
     left: 16px;
     right: 16px;
     bottom: 16px;
     z-index: 60;
-    text-align: center;
     padding: 16px 24px;
-    box-shadow: 0 8px 24px rgba(42, 38, 34, 0.35);
+    box-shadow: 0 10px 28px rgba(62, 55, 48, 0.3);
   }
   body { padding-bottom: 88px; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .fade-up { animation: fadeUp 0.8s ease both; }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+/* ---------- Motion ---------- */
+/* Content floats up as it scrolls into view. Only applied when JavaScript runs
+   (the .js class), so the page still shows everything without it. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s var(--ease), transform 1s var(--ease);
+  transition-delay: var(--delay, 0ms);
+}
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+.js [data-reveal='fade'] { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  [data-parallax],
+  [data-fixed] { transform: none !important; }
+}
+
+/* Text for screen readers and search engines only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

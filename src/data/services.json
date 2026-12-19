@@ -1,9 +1,27 @@
 {
-  "note": "Prices from · Walk-ins welcome · Bookings recommended",
+  "note": "Walk-ins welcome · Bookings recommended",
   "categories": [
     {
-      "name": "Extensions",
-      "from": true,
+      "name": "Regular Nail Polish",
+      "items": [
+        { "name": "Manicure", "price": "$45" },
+        { "name": "Pedicure", "price": "$60" },
+        { "name": "Pedicure & Manicure", "price": "$100" },
+        { "name": "Hands Buff, Shape & Polish", "price": "$30" },
+        { "name": "Toes Buff, Shape & Polish", "price": "$35" }
+      ]
+    },
+    {
+      "name": "Shellac / Gel Polish",
+      "items": [
+        { "name": "Gel Manicure", "price": "$55" },
+        { "name": "Gel Pedicure", "price": "$70" },
+        { "name": "Gel Pedicure & Manicure", "price": "$120" },
+        { "name": "Buff, Shape & Gel Polish", "price": "$45" }
+      ]
+    },
+    {
+      "name": "Extension",
       "items": [
         { "name": "Full Set Acrylic", "price": "$85" },
         { "name": "Full Set BIAB / Builder Gel", "price": "$95" },
@@ -15,44 +33,21 @@
     },
     {
       "name": "Refill",
-      "from": false,
       "items": [
         { "name": "Acrylic", "price": "$70" },
-        { "name": "BIAB / Builder Gel", "price": "$75" }
+        { "name": "BIAB / Builder Gel", "price": "$75" },
+        { "name": "Gel X", "price": "$80" }
       ]
     },
     {
       "name": "Overlay",
-      "from": false,
       "items": [
         { "name": "Acrylic", "price": "$70" },
         { "name": "BIAB / Builder Gel", "price": "$85" }
       ]
     },
     {
-      "name": "Regular Nail Polish",
-      "from": true,
-      "items": [
-        { "name": "Manicure", "price": "$45" },
-        { "name": "Pedicure", "price": "$60" },
-        { "name": "Pedicure & Manicure", "price": "$100" },
-        { "name": "Hand Buff, Shape & Polish", "price": "$30" },
-        { "name": "Toes Buff, Shape & Polish", "price": "$35" }
-      ]
-    },
-    {
-      "name": "Shellac / Gel Polish",
-      "from": true,
-      "items": [
-        { "name": "Gel Manicure", "price": "$55" },
-        { "name": "Gel Pedicure", "price": "$70" },
-        { "name": "Gel Pedicure & Manicure", "price": "$120" },
-        { "name": "Buff, Shape & Gel Polish", "price": "$45" }
-      ]
-    },
-    {
       "name": "Nail Removal",
-      "from": false,
       "items": [
         { "name": "Acrylic", "price": "$30" },
         { "name": "BIAB / Builder Gel", "price": "$30" },
@@ -62,11 +57,10 @@
     },
     {
       "name": "Additional Services",
-      "from": true,
       "items": [
-        { "name": "White French Tip (hand drawn)", "price": "$25" },
-        { "name": "Long / Stiletto / Almond / Coffin", "price": "$10" },
-        { "name": "Nail Art / Design", "price": "$10 each" },
+        { "name": "White French Tip (hand-drawn)", "price": "from $25" },
+        { "name": "Long", "price": "$10" },
+        { "name": "Nail Art / Design", "price": "from $10 each" },
         { "name": "Ombre", "price": "$30" },
         { "name": "Diamantes", "price": "$1 each" },
         { "name": "Repair", "price": "$10" },

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import TornEdge from '../components/TornEdge.astro';
 import { gallery, heroPhoto } from '../data/gallery';
 import { bookHref } from '../data/business';
 
@@ -11,22 +12,34 @@ const photos = [heroPhoto, ...gallery];
   title="Gallery"
   description="Recent nail sets from Gold Class Banyo: French tips, chrome, stiletto and almond shapes, hand-drawn nail art."
 >
-  <section class="section center" style="padding-bottom: 48px;">
+  <section class="section center intro">
     <div class="container">
-      <p class="eyebrow">The work</p>
-      <h1 style="margin-bottom: 18px;">Gallery</h1>
-      <p class="lead">A look at recent sets from the salon. Bring a photo of a look you love and we'll make it yours.</p>
+      <p class="label" data-reveal>The work</p>
+      <h1 data-reveal style="--delay: 100ms">The Art of Hands</h1>
+      <p class="lead" data-reveal style="--delay: 200ms">A look at recent sets from the salon. Bring a photo of a look you love and we'll make it yours.</p>
     </div>
   </section>
 
-  <section class="section" style="padding-top: 0;">
+  <section class="section section--butter">
+    <TornEdge color="#feedaf" seed={7} />
     <div class="container">
-      <div class="photo-grid">
-        {photos.map((p) => (
-          <Image src={p.src} alt={p.alt} widths={[300, 600]} sizes="(max-width: 760px) 50vw, 380px" />
+      <div class="grid">
+        {photos.map((p, i) => (
+          <div class="frame grid__item" data-reveal style={`--delay: ${(i % 3) * 100}ms`}>
+            <Image src={p.src} alt={p.alt} widths={[360, 700]} sizes="(max-width: 760px) 50vw, 380px" />
+          </div>
         ))}
       </div>
-      <p class="center" style="margin-top: 56px;"><a class="btn btn--dark" href={bookHref}>Book your set</a></p>
+      <p class="center more" data-reveal><a class="btn btn--dark" href={bookHref}>Book your set</a></p>
     </div>
+    <TornEdge color="#feedaf" position="bottom" seed={2} />
   </section>
 </BaseLayout>
+
+<style>
+  .intro h1 { margin-bottom: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid__item { aspect-ratio: 9 / 16; border-radius: 0; }
+  .more { margin-top: 56px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+</style>

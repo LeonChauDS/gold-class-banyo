@@ -22,11 +22,11 @@ export const business = {
 
   // Regular hours, as on Google and goldclassnails.com.au/banyo.
   hours: [
-    { days: 'Mon – Wed', time: '9:30am – 6:00pm', schema: 'Mo-We 09:30-18:00' },
-    { days: 'Thursday', time: '9:30am – 7:30pm', schema: 'Th 09:30-19:30' },
-    { days: 'Friday', time: '9:30am – 6:00pm', schema: 'Fr 09:30-18:00' },
-    { days: 'Saturday', time: '9:00am – 5:00pm', schema: 'Sa 09:00-17:00' },
-    { days: 'Sunday', time: '10:00am – 4:00pm', schema: 'Su 10:00-16:00' },
+    { days: 'Mon – Wed', short: 'Mon – Wed', time: '9:30am – 6:00pm', shortTime: '9:30 – 6:00', schema: 'Mo-We 09:30-18:00' },
+    { days: 'Thursday', short: 'Thu', time: '9:30am – 7:30pm', shortTime: '9:30 – 7:30', schema: 'Th 09:30-19:30' },
+    { days: 'Friday', short: 'Fri', time: '9:30am – 6:00pm', shortTime: '9:30 – 6:00', schema: 'Fr 09:30-18:00' },
+    { days: 'Saturday', short: 'Sat', time: '9:00am – 5:00pm', shortTime: '9:00 – 5:00', schema: 'Sa 09:00-17:00' },
+    { days: 'Sunday', short: 'Sun', time: '10:00am – 4:00pm', shortTime: '10:00 – 4:00', schema: 'Su 10:00-16:00' },
   ],
 
   // Google Maps embed (no API key needed). Replace with Share > Embed a map if you prefer.

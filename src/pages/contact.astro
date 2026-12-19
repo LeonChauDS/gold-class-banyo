@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import TornEdge from '../components/TornEdge.astro';
 import { business, bookHref, phoneText } from '../data/business';
 const a = business.address;
 ---
@@ -8,12 +9,17 @@ const a = business.address;
   title="Contact & Hours"
   description="Find Gold Class Banyo: address, opening hours, phone and email. Walk-ins welcome, bookings recommended."
 >
-  <section class="section section--dark">
-    <div class="container contact">
-      <div>
-        <p class="eyebrow">Visit us</p>
-        <h1 style="font-size: clamp(34px, 4.5vw, 48px); margin-bottom: 36px;">Contact &amp; hours</h1>
+  <section class="section center intro">
+    <div class="container">
+      <p class="label" data-reveal>Visit us</p>
+      <h1 data-reveal style="--delay: 100ms">Contact &amp; Hours</h1>
+    </div>
+  </section>
 
+  <section class="section section--taupe">
+    <TornEdge color="#c1b8af" seed={4} />
+    <div class="container contact">
+      <div class="card" data-reveal>
         <dl>
           <dt>Address</dt>
           <dd>{a.street}, {a.suburb} {a.state} {a.postcode}</dd>
@@ -32,37 +38,31 @@ const a = business.address;
             </table>
           </dd>
         </dl>
-        <a class="btn btn--gold" href={bookHref}>Book online</a>
+        <a class="btn btn--yellow" href={bookHref}>Book online</a>
       </div>
 
-      <div class="map">
+      <div class="map" data-reveal style="--delay: 120ms">
         {business.mapEmbedUrl ? (
-          <iframe src={business.mapEmbedUrl} title="Map showing Gold Class Banyo" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <iframe src={business.mapEmbedUrl} title="Map showing Gold Class Nails Banyo" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         ) : (
           <p>Map coming soon</p>
         )}
       </div>
     </div>
+    <TornEdge color="#c1b8af" position="bottom" seed={8} />
   </section>
 </BaseLayout>
 
 <style>
-  .contact { display: flex; flex-wrap: wrap; gap: 60px; }
-  .contact > div { flex: 1 1 380px; min-width: 0; }
-  dl { margin: 0 0 40px; }
-  dt { font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
-  dd { margin: 0 0 26px; font-size: 17px; }
-  dd a { text-decoration: none; border-bottom: 1px solid rgba(201, 162, 75, 0.5); }
-  .hours { border-collapse: collapse; color: var(--on-dark); font-size: 15px; }
-  .hours th { text-align: left; font-weight: 400; padding: 4px 32px 4px 0; }
-  .hours td { padding: 4px 0; }
-  .map {
-    min-height: 360px;
-    background: repeating-linear-gradient(135deg, #3a342c, #3a342c 14px, #332e27 14px, #332e27 28px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--on-dark-quiet);
-  }
-  .map iframe { width: 100%; height: 100%; min-height: 360px; border: 0; }
+  .contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: stretch; }
+  dl { margin: 0 0 30px; }
+  dt { font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  dd { margin: 0 0 22px; font-size: 17px; }
+  dd a { text-decoration: none; border-bottom: 1px solid var(--line); }
+  .hours { border-collapse: collapse; font-size: 15px; }
+  .hours th { text-align: left; font-weight: 400; padding: 3px 28px 3px 0; }
+  .hours td { padding: 3px 0; }
+  .map { min-height: 400px; border-radius: 10px; overflow: hidden; background: var(--butter); display: flex; align-items: center; justify-content: center; }
+  .map iframe { width: 100%; height: 100%; min-height: 400px; border: 0; }
+  @media (max-width: 860px) { .contact { grid-template-columns: 1fr; } }
 </style>
