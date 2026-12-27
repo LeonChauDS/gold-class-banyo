@@ -3,6 +3,8 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TornEdge from '../components/TornEdge.astro';
 import Carousel from '../components/Carousel.astro';
+import Reviews from '../components/Reviews.astro';
+import GiftCards from '../components/GiftCards.astro';
 import { business, bookHref } from '../data/business';
 import { heroPhoto, gallery } from '../data/gallery';
 
@@ -100,6 +102,12 @@ const signature = [
       </div>
     </div>
   </section>
+
+  <!-- Real Google reviews (hidden until src/data/reviews.ts has entries) -->
+  <Reviews />
+
+  <!-- Gift cards (hidden until giftCardUrl is set in business.ts) -->
+  <GiftCards />
 
   <!-- Call to action -->
   <section class="section section--dark cta">
