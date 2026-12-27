@@ -10,7 +10,7 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="container footer__grid">
     <div class="footer__col" data-reveal>
-      <Image src={logo} alt="Gold Class Nails Banyo" width={180} height={52} class="footer__logo" />
+      <Image src={logo} alt="Gold Class Nails Banyo" width={400} class="footer__logo" />
       <p>{a.street},<br />{a.suburb} {a.state} {a.postcode}<br />Australia</p>
       <p>
         <a href={`mailto:${business.email}`}>{business.email}</a><br />
@@ -29,6 +29,12 @@ const year = new Date().getFullYear();
 
     <div class="footer__col footer__actions" data-reveal style="--delay: 200ms">
       <a class="btn btn--yellow" href={bookHref}>Book now</a>
+      {business.giftCardUrl && (
+        <div class="footer__giftwrap">
+          <a class="btn btn--outline footer__gift" href={business.giftCardUrl} target="_blank" rel="noopener">Gift cards</a>
+          <p class="footer__giftnote">Valid at Banyo only</p>
+        </div>
+      )}
       <div class="footer__social">
         {business.social.facebook && (
           <a href={business.social.facebook} aria-label="Facebook" target="_blank" rel="noopener">
@@ -82,7 +88,7 @@ const year = new Date().getFullYear();
     gap: 40px;
     align-items: start;
   }
-  .footer__logo { height: 40px; width: auto; margin-bottom: 26px; }
+  .footer__logo { height: 50px; width: auto; margin: -5px 0 21px -6px; }
   .footer__col p { margin: 0 0 18px; }
   .footer__col a { text-decoration: none; }
   .footer__col a:hover { text-decoration: underline; }
@@ -91,6 +97,9 @@ const year = new Date().getFullYear();
   .footer__hours th { text-align: left; font-weight: 400; padding: 1px 18px 1px 0; }
   .footer__hours td { padding: 1px 0; }
   .footer__actions { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .footer__giftwrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .footer__gift { min-width: 150px; }
+  .footer__giftnote { margin: 0 !important; font-size: 12px; color: var(--muted); }
   .footer__social { display: flex; gap: 14px; }
   .footer__social a { line-height: 0; transition: transform 0.3s var(--ease); }
   .footer__social a:hover { transform: translateY(-2px); }
@@ -128,5 +137,6 @@ const year = new Date().getFullYear();
     .footer { padding-top: 90px; }
     .footer__grid { grid-template-columns: 1fr; }
     .footer__actions { align-items: flex-start; }
+    .footer__giftwrap { align-items: flex-start; }
   }
 </style>

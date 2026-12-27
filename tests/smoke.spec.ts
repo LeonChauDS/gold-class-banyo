@@ -101,6 +101,60 @@ test('footer map loads only when tapped (keeps pages fast)', async ({ page }) =>
   await expect(footer.locator('iframe')).toHaveAttribute('src', /maps\.google\.com/);
 });
 
+test('footer opening hours show am/pm', async ({ page }) => {
+  await page.goto('/');
+  const hours = page.locator('.footer__hours');
+  await expect(hours).toContainText('9:30am – 6:00pm');
+  await expect(hours).toContainText('10:00am – 4:00pm');
+});
+
+test('homepage shows the real Google reviews with stars and a link to Google', async ({ page }) => {
+  await page.goto('/');
+  const section = page.locator('.reviews');
+  await expect(section.locator('.reviews__card')).toHaveCount(6);
+  await expect(section).toContainText('Based on 168 Google reviews');
+  await expect(section.locator('.reviews__card').first()).toContainText('Aunty Beavs');
+  await expect(section.getByRole('link', { name: /read more reviews/i })).toHaveAttribute('href', /google\.com\/maps/);
+});
+
+test('reviews slider shows a few at a time and the arrows move it', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const track = page.locator('[data-review-track]');
+  await track.scrollIntoViewIfNeeded();
+  const prev = page.locator('[data-review-prev]');
+  const next = page.locator('[data-review-next]');
+  await expect(prev).toBeDisabled();
+  const visible = await track.evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    return Array.from(el.children).filter((c) => {
+      const r = c.getBoundingClientRect();
+      return r.left >= box.left - 2 && r.right <= box.right + 2;
+    }).length;
+  });
+  expect(visible).toBe(isMobile ? 1 : 3);
+  await next.click();
+  await expect.poll(() => track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+  await expect(prev).toBeEnabled();
+});
+
+test('gift card section says Banyo only whenever it is shown', async ({ page }) => {
+  await page.goto('/');
+  const section = page.locator('section.gift');
+  if (await section.count()) {
+    await expect(section.locator('.gift__note')).toHaveText(/Gold Class Nails Banyo only/i);
+    await expect(section.locator('.gift__note')).toBeVisible();
+  }
+});
+
+test('gift card buttons only show once a Square link is set', async ({ page }) => {
+  await page.goto('/');
+  const gift = page.locator('a', { hasText: /gift card/i });
+  const count = await gift.count();
+  for (let i = 0; i < count; i++) {
+    await expect(gift.nth(i)).toHaveAttribute('href', /^https:\/\//);
+  }
+});
+
 test('unknown page returns 404 with a way home', async ({ page }) => {
   const res = await page.goto('/does-not-exist/');
   expect(res?.status()).toBe(404);

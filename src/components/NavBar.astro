@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-banyo.png';
-import { bookHref } from '../data/business';
+import { bookHref, business } from '../data/business';
 
 const links = [
   { href: '/', label: 'Home' },
@@ -16,7 +16,7 @@ const path = Astro.url.pathname;
 <header class="nav">
   <div class="nav__inner">
     <a class="nav__brand" href="/" aria-label="Gold Class Nails Banyo, home">
-      <Image src={logo} alt="Gold Class Nails Banyo" width={200} height={58} class="nav__logo" loading="eager" />
+      <Image src={logo} alt="Gold Class Nails Banyo" width={440} class="nav__logo" loading="eager" />
     </a>
 
     <!-- Desktop menu -->
@@ -35,6 +35,9 @@ const path = Astro.url.pathname;
           <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
         ))}
         <a class="btn btn--yellow nav__book" href={bookHref}>Booking</a>
+        {business.giftCardUrl && (
+          <a class="btn btn--outline nav__gift" href={business.giftCardUrl} target="_blank" rel="noopener">Gift cards (Banyo only)</a>
+        )}
       </nav>
     </details>
   </div>
@@ -60,7 +63,7 @@ const path = Astro.url.pathname;
     gap: 24px;
   }
   .nav__brand { display: block; line-height: 0; }
-  .nav__logo { height: 46px; width: auto; display: block; }
+  .nav__logo { height: 54px; width: auto; display: block; margin: -4px 0; }
 
   nav a:not(.btn) {
     text-decoration: none;
@@ -93,7 +96,7 @@ const path = Astro.url.pathname;
   @media (max-width: 900px) {
     .nav { border-bottom-color: var(--line); }
     .nav__inner { padding: 10px 20px; }
-    .nav__logo { height: 36px; }
+    .nav__logo { height: 44px; margin: -4px 0; }
     .nav__desktop { display: none; }
     .nav__mobile { display: block; }
     .nav__mobile summary {
@@ -121,5 +124,6 @@ const path = Astro.url.pathname;
     }
     .nav__mobile nav a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--line); }
     .nav__mobile .nav__book { margin-top: 16px; }
+    .nav__mobile .nav__gift { margin-top: 10px; }
   }
 </style>

@@ -29,6 +29,11 @@ import { business, phoneText } from '../data/business';
           <> or <a href={business.squareBookingSiteUrl} rel="noopener">open our booking page</a></>
         )}
       </p>
+      {business.giftCardUrl && (
+        <p class="gift">
+          Looking for a present? <a href={business.giftCardUrl} target="_blank" rel="noopener">Buy a gift card</a>, sent instantly by email. <strong>Valid at Gold Class Nails Banyo only.</strong>
+        </p>
+      )}
     </div>
   </section>
 </BaseLayout>
@@ -43,4 +48,6 @@ import { business, phoneText } from '../data/business';
   }
   .fallback { color: var(--muted); font-size: 15px; }
   .fallback a { font-weight: 700; }
+  .gift { margin-top: 18px; font-size: 15px; color: var(--muted); }
+  .gift a { font-weight: 700; }
 </style>
