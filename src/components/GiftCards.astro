@@ -10,17 +10,18 @@ import { business } from '../data/business';
     <TornEdge color="#fef7f0" seed={19} />
     <div class="container">
       <div class="gift__panel">
-        <p class="label gift__label" data-reveal>Gift cards</p>
-        <p class="gift__note" data-reveal style="--delay: 80ms">Gift card for Gold Class Nails Banyo only</p>
-        <h2 id="gift-title" data-reveal style="--delay: 140ms">Give the gift of beautiful nails</h2>
+        <p class="label gift__label" data-reveal>eGift cards</p>
+        <p class="gift__note" data-reveal style="--delay: 80ms">Valid at Gold Class Nails Banyo only</p>
+        <h2 id="gift-title" data-reveal style="--delay: 140ms">The present they will actually use</h2>
         <p class="gift__text" data-reveal style="--delay: 200ms">
-          For birthdays, Mother’s Day, a thank-you or just because. Choose an amount and we’ll send it instantly by email.
+          Choose an amount online and the eGift card is delivered instantly by email, ready to spend on their favourite treatment at our Banyo salon.
         </p>
         <div class="gift__buttons" data-reveal style="--delay: 260ms">
-          <a class="btn btn--dark gift__buy" href={business.giftCardUrl} target="_blank" rel="noopener">Buy a gift card<span class="sr-only"> for Gold Class Nails Banyo</span></a>
+          <a class="btn btn--dark gift__buy" href={business.giftCardUrl} target="_blank" rel="noopener">Buy an eGift card<span class="sr-only"> for Gold Class Nails Banyo (opens Square)</span></a>
+          <a class="btn btn--outline gift__more" href="/gift-cards/">How it works</a>
         </div>
         <p class="gift__small" data-reveal style="--delay: 300ms">
-          Redeemable in person at Shop T3, Banyo Retail Centre only. Not valid at other Gold Class Nails locations.
+          Redeem in person at Shop T3, Banyo Retail Centre. Cannot be used at other Gold Class Nails salons.
         </p>
       </div>
     </div>
@@ -51,7 +52,7 @@ import { business } from '../data/business';
   .gift h2 { margin-bottom: 20px; }
   .gift__text { max-width: 620px; margin: 0 auto 34px; font-size: 17px; color: var(--muted); }
   .gift__buttons { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-  .gift__buy { padding: 16px 40px; font-size: 14px; letter-spacing: 1.6px; }
+  .gift__buy, .gift__more { padding: 16px 40px; font-size: 14px; letter-spacing: 1.6px; }
   .gift__small { margin: 22px 0 0; font-size: 13px; color: var(--muted); }
   @media (max-width: 760px) {
     .gift__panel { padding: 48px 22px; }

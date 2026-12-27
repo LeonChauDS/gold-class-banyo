@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { business } from '../src/data/business';
 
-const pages = ['/', '/services/', '/gallery/', '/about/', '/contact/', '/book/'];
+const pages = ['/', '/services/', '/gallery/', '/about/', '/contact/', '/book/', '/gift-cards/'];
 
 for (const path of pages) {
   test(`${path} loads with a title, description and a Book link`, async ({ page }) => {
@@ -161,13 +161,30 @@ test('gift card section says Banyo only whenever it is shown', async ({ page }) 
   }
 });
 
-test('gift card buttons only show once a Square link is set', async ({ page }) => {
+test('gift card links go to Square or the gift cards page', async ({ page }) => {
   await page.goto('/');
   const gift = page.locator('a', { hasText: /gift card/i });
   const count = await gift.count();
   for (let i = 0; i < count; i++) {
-    await expect(gift.nth(i)).toHaveAttribute('href', /^https:\/\//);
+    await expect(gift.nth(i)).toHaveAttribute('href', /^(https:\/\/|\/gift-cards\/$)/);
   }
+});
+
+test('gift cards page says Banyo only, emailed instantly, and links to Square', async ({ page }) => {
+  await page.goto('/gift-cards/');
+  await expect(page.locator('h1')).toBeVisible();
+  await expect(page.locator('main')).toContainText(/Gold Class Nails Banyo only/i);
+  await expect(page.locator('main')).toContainText(/delivered instantly by email/i);
+  const buy = page.getByRole('link', { name: /buy an egift card/i }).first();
+  await expect(buy).toHaveAttribute('href', business.giftCardUrl);
+});
+
+test('Gift Cards is in the menu', async ({ page, isMobile }) => {
+  await page.goto('/');
+  if (isMobile) await page.locator('.nav__mobile summary').click();
+  const nav = page.locator(isMobile ? '.nav__mobile nav' : '.nav__desktop');
+  await nav.getByRole('link', { name: 'Gift Cards' }).click();
+  await expect(page).toHaveURL(/\/gift-cards\/$/);
 });
 
 test('unknown page returns 404 with a way home', async ({ page }) => {
