@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { business } from '../src/data/business';
 
 const pages = ['/', '/services/', '/gallery/', '/about/', '/contact/', '/book/'];
 
@@ -112,7 +113,8 @@ test('homepage shows the real Google reviews with stars and a link to Google', a
   await page.goto('/');
   const section = page.locator('.reviews');
   await expect(section.locator('.reviews__card')).toHaveCount(6);
-  await expect(section).toContainText('Based on 168 Google reviews');
+  await expect(section).toContainText('Loved by Banyo locals');
+  await expect(section).toContainText(`Based on ${business.google.reviewCount} Google reviews`);
   await expect(section.locator('.reviews__card').first()).toContainText('Aunty Beavs');
   await expect(section.getByRole('link', { name: /read more reviews/i })).toHaveAttribute('href', /google\.com\/maps/);
 });

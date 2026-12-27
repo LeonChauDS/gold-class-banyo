@@ -1,4 +1,4 @@
-// Real Google reviews to show on the homepage ("In our guests' words").
+// Real Google reviews to show on the homepage ("Loved by Banyo locals").
 //
 // Rules, so the section stays honest (Australian Consumer Law / ACCC):
 //  - Copy each review word for word from Google. Don't edit or combine reviews.
