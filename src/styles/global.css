@@ -116,6 +116,11 @@ h3 { font-size: 26px; }
 /* Image + text split */
 .split { display: flex; flex-wrap: wrap; align-items: center; gap: 64px; }
 .split > * { flex: 1 1 380px; min-width: 0; }
+/* Tablets and phones: a split-section photo stays a sensible size instead of filling the screen */
+@media (max-width: 900px) {
+  .split { gap: 44px; }
+  .split > .frame { flex: 0 1 auto; width: 100%; max-width: 440px; margin: 0 auto; }
+}
 
 /* Photo frames that hide the parallax overflow */
 .frame { overflow: hidden; border-radius: 6px; }
