@@ -32,10 +32,16 @@ if (!reduce && 'IntersectionObserver' in window) {
 const fixedEls = Array.from(document.querySelectorAll<HTMLElement>('[data-fixed]'));
 if (!reduce && fixedEls.length) {
   const header = document.querySelector<HTMLElement>('.nav');
+  // Phones and tablets show the hero photo full-screen behind the text instead, so no pinning there.
+  const small = window.matchMedia('(max-width: 900px)');
   let ticking = false;
   const update = () => {
     const top = header ? header.getBoundingClientRect().bottom : 0;
     for (const el of fixedEls) {
+      if (small.matches) {
+        el.style.transform = '';
+        continue;
+      }
       const box = el.parentElement!.getBoundingClientRect();
       if (box.bottom < 0) continue;
       const offset = Math.min(Math.max(0, top - box.top), box.height);
