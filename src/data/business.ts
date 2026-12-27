@@ -22,11 +22,11 @@ export const business = {
 
   // Regular hours, as on Google and goldclassnails.com.au/banyo.
   hours: [
-    { days: 'Mon – Wed', time: '9:30am – 6:00pm', schema: 'Mo-We 09:30-18:00' },
-    { days: 'Thursday', time: '9:30am – 7:30pm', schema: 'Th 09:30-19:30' },
-    { days: 'Friday', time: '9:30am – 6:00pm', schema: 'Fr 09:30-18:00' },
-    { days: 'Saturday', time: '9:00am – 5:00pm', schema: 'Sa 09:00-17:00' },
-    { days: 'Sunday', time: '10:00am – 4:00pm', schema: 'Su 10:00-16:00' },
+    { days: 'Mon – Wed', short: 'Mon – Wed', time: '9:30am – 6:00pm', shortTime: '9:30am – 6:00pm', schema: 'Mo-We 09:30-18:00' },
+    { days: 'Thursday', short: 'Thu', time: '9:30am – 7:30pm', shortTime: '9:30am – 7:30pm', schema: 'Th 09:30-19:30' },
+    { days: 'Friday', short: 'Fri', time: '9:30am – 6:00pm', shortTime: '9:30am – 6:00pm', schema: 'Fr 09:30-18:00' },
+    { days: 'Saturday', short: 'Sat', time: '9:00am – 5:00pm', shortTime: '9:00am – 5:00pm', schema: 'Sa 09:00-17:00' },
+    { days: 'Sunday', short: 'Sun', time: '10:00am – 4:00pm', shortTime: '10:00am – 4:00pm', schema: 'Su 10:00-16:00' },
   ],
 
   // Google Maps embed (no API key needed). Replace with Share > Embed a map if you prefer.
@@ -39,6 +39,17 @@ export const business = {
   squareBookingScriptUrl: 'https://square.site/appointments/buyer/widget/2soufnz61kwqp9/LE95CP977WX2A.js',
   // Your Square online booking site link, used as a fallback under the widget.
   squareBookingSiteUrl: 'https://app.squareup.com/appointments/book/2soufnz61kwqp9/LE95CP977WX2A/start',
+
+  // Google Business Profile. Update the rating and count now and then so they stay accurate.
+  google: {
+    placeId: 'ChIJ71Ny3NHjk2sRJnIU4yOjceA',
+    rating: '4.9',
+    reviewCount: '168', // as shown on Google, 27 December 2026
+  },
+
+  // Square eGift Card order page: Square Dashboard > Gift Cards > eGift Cards > copy the
+  // order page link. Leave empty to hide every "Gift vouchers" button.
+  giftCardUrl: '',
 
   social: {
     instagram: 'https://www.instagram.com/goldclassnailsbanyo',
