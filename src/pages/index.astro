@@ -38,12 +38,14 @@ const signature = [
   <section class="hero">
     <div class="hero__strip" aria-hidden="true"></div>
     <div class="hero__text">
-      <h1 data-reveal>Gold<br />Class<br />Nails<br />Banyo</h1>
+      <p class="hero__eyebrow" data-reveal>Banyo · Brisbane</p>
+      <h1 data-reveal>Gold <br />Class <br />Nails <br />Banyo</h1>
       <p class="hero__lead" data-reveal style="--delay: 150ms">A boutique neighbourhood nail sanctuary in Banyo, Brisbane. We offer unhurried, quiet luxury services including manicures, pedicures, and hand-painted nail art.</p>
       <div class="btn-row" data-reveal style="--delay: 300ms">
         <a class="btn btn--yellow" href={bookHref}>Book Appointment</a>
         <a class="btn btn--yellow" href="/services/">Our Services</a>
       </div>
+      <p class="hero__rating" data-reveal style="--delay: 400ms"><span aria-hidden="true">★★★★★</span> {business.google.rating} from {business.google.reviewCount} Google reviews</p>
     </div>
     <div class="hero__photo frame" data-reveal="fade">
       <Image src={heroPhoto.src} alt={heroPhoto.alt} widths={[600, 900, 1120]} sizes="(max-width: 900px) 100vw, 58vw" loading="eager" fetchpriority="high" data-fixed />
@@ -138,6 +140,7 @@ const signature = [
   .hero__lead { max-width: 340px; margin: 0 0 26px; font-size: 15px; }
   .hero__photo { border-radius: 0; min-height: 420px; position: relative; }
   .hero__photo :global(img) { object-position: center; will-change: transform; }
+  .hero__eyebrow, .hero__rating { display: none; }
 
   .signature__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
   .signature__img { aspect-ratio: 3 / 4; margin-bottom: 20px; border-radius: 0; }
@@ -155,18 +158,67 @@ const signature = [
   .cta h2 { color: var(--cream); margin-bottom: 18px; }
   .cta .lead { margin-bottom: 34px; }
 
+  @keyframes hero-zoom {
+    from { transform: scale(1.12); }
+    to { transform: scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__photo :global(img) { animation: none !important; }
+  }
+
   @media (max-width: 900px) {
-    .hero { grid-template-columns: 20px minmax(0, 1fr); gap: 0 24px; padding-right: 20px; }
-    /* Fixed height so the photo never grows taller than the screen on tablets and phones */
-    .hero__photo { grid-column: 1 / -1; margin: 0 -20px 0 0; min-height: 0; height: min(58vh, 560px); }
-    .hero__photo :global(img) { object-position: center bottom; }
+    /* Tablets and phones: full-screen photo with the text laid over it */
+    .hero {
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      min-height: clamp(560px, calc(100svh - 64px), 860px);
+      padding: 0;
+      background: var(--dark);
+    }
+    .hero__strip { display: none; }
+    .hero__photo { position: absolute; inset: 0; height: auto; min-height: 0; margin: 0; z-index: 0; }
+    .hero__photo :global(img) {
+      object-position: 67% bottom;
+      transform: none !important;
+      animation: hero-zoom 14s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+    }
+    /* Warm tint so the white text is easy to read over any part of the photo */
+    .hero__photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(62, 45, 32, 0.55) 0%, rgba(62, 45, 32, 0.25) 45%, rgba(62, 45, 32, 0.7) 100%),
+        rgba(142, 105, 76, 0.28);
+    }
+    .hero__text { position: relative; z-index: 1; padding: 72px 32px 96px; max-width: 560px; color: var(--cream); }
+    .hero__eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 18px;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+    .hero__eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--yellow); }
+    .hero__text h1 { color: var(--cream); font-size: clamp(46px, 9vw, 76px); line-height: 1.04; }
+    .hero__text h1 br { display: none; }
+    .hero__lead { color: rgba(254, 247, 240, 0.92); font-size: 16px; max-width: 420px; }
+    .hero__rating { display: block; margin: 26px 0 0; font-size: 13px; letter-spacing: 0.4px; color: rgba(254, 247, 240, 0.9); }
+    .hero__rating span { color: var(--yellow); letter-spacing: 2px; margin-right: 6px; }
     .signature__grid { gap: 20px; }
     .signature__item h3 { font-size: 24px; }
   }
 
   /* Phones: each signature menu becomes a compact row, small photo on the left */
   @media (max-width: 600px) {
-    .hero__photo { height: min(52vh, 440px); }
+    .hero__text { padding: 56px 24px 88px; }
+    .hero .btn-row { flex-direction: column; align-items: flex-start; }
+    .hero .btn-row .btn { min-width: 220px; }
     .signature__grid { grid-template-columns: 1fr; gap: 24px; }
     .signature__item {
       display: grid;
