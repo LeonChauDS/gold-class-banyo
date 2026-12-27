@@ -117,6 +117,19 @@ test('homepage shows the real Google reviews with stars and a link to Google', a
   await expect(section.getByRole('link', { name: /read more reviews/i })).toHaveAttribute('href', /google\.com\/maps/);
 });
 
+test('gallery shows every photo with a description, and no removed duplicates', async ({ page }) => {
+  await page.goto('/gallery/');
+  const imgs = page.locator('main .grid img');
+  await expect(imgs).toHaveCount(15);
+  for (const alt of await imgs.evaluateAll((els) => els.map((e) => e.getAttribute('alt') ?? ''))) {
+    expect(alt.length).toBeGreaterThan(10);
+  }
+  const html = await page.content();
+  for (const removed of ['red-cow-print-stiletto', 'cow-print-landscape', 'red-black-almond-landscape']) {
+    expect(html).not.toContain(removed);
+  }
+});
+
 test('reviews slider shows a few at a time and the arrows move it', async ({ page, isMobile }) => {
   await page.goto('/');
   const track = page.locator('[data-review-track]');

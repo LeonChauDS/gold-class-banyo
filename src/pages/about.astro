@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TornEdge from '../components/TornEdge.astro';
-import { gallery } from '../data/gallery';
+import { photos } from '../data/gallery';
 import { bookHref } from '../data/business';
 
 const values = [
@@ -26,7 +26,7 @@ const values = [
         <p class="body" data-reveal style="--delay: 250ms">From classic manicures and pedicures to gel finishes and sculpted extensions, every treatment is delivered with care and precision. Our technicians stay close to the latest techniques and trends, but the goal is always the same: an hour that feels like it was just for you.</p>
       </div>
       <div class="frame photo" data-reveal="fade">
-        <Image src={gallery[0].src} alt={gallery[0].alt} widths={[500, 900]} sizes="(max-width: 900px) 100vw, 560px" loading="eager" />
+        <Image src={photos.leopard.src} alt={photos.leopard.alt} widths={[500, 900]} sizes="(max-width: 900px) 100vw, 560px" loading="eager" />
       </div>
     </div>
   </section>
