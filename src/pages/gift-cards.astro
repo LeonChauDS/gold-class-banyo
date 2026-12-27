@@ -1,0 +1,143 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TornEdge from '../components/TornEdge.astro';
+import { photos } from '../data/gallery';
+import { business, phoneText } from '../data/business';
+
+const steps = [
+  { n: '01', title: 'Pick an amount', text: 'Choose the value you want to give on our secure Square checkout. It only takes a minute.' },
+  { n: '02', title: 'Delivered instantly', text: 'Your eGift card is emailed the moment you pay, so it can be in their inbox today.' },
+  { n: '03', title: 'Enjoy it in Banyo', text: 'They show the eGift card at our front desk and we take it off their bill. Simple.' },
+];
+
+const occasions = ['Birthdays', 'Mother’s Day', 'Anniversaries', 'Bridal parties', 'Teacher thank-yous', 'Last-minute gifts'];
+
+const details = [
+  { title: 'Banyo salon only', text: 'Redeemable in person at Shop T3, Banyo Retail Centre, 221 Tufnell Road. Not valid at other Gold Class Nails locations.' },
+  { title: 'Sent by email in seconds', text: 'No posting, no waiting. Buy it now and the eGift card is delivered instantly by email.' },
+  { title: 'Spend it on any treatment', text: 'Put it towards manicures, pedicures, gel, BIAB, extensions or nail art from our menu.' },
+  { title: 'Questions?', text: `Call us on ${phoneText} or ask at the front desk to check a card or get help with your order.` },
+];
+
+const giftUrl = business.giftCardUrl;
+---
+
+<BaseLayout
+  title="eGift Cards"
+  description="Buy a Gold Class Nails Banyo eGift card online. Delivered instantly by email and redeemable at our salon in Banyo Retail Centre, Brisbane."
+>
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="label" data-reveal>eGift cards</p>
+        <h1 class="title" data-reveal style="--delay: 100ms">Give a little pampering</h1>
+        <p class="note" data-reveal style="--delay: 150ms">Valid at Gold Class Nails Banyo only</p>
+        <p class="body" data-reveal style="--delay: 200ms">
+          A Gold Class Nails Banyo eGift card lets someone you care about book an hour that is just for them, at our salon in Banyo Retail Centre, Brisbane.
+          It is bought online in a minute and <strong>delivered instantly by email</strong>.
+        </p>
+        <p class="body" data-reveal style="--delay: 250ms">
+          Whether it is a quick polish refresh or a full set with nail art, they get to pick what they love and book a time that suits them.
+          No wrapping, no postage and no guessing their size: just a thoughtful gift that arrives right when you need it.
+        </p>
+        {giftUrl && (
+          <div class="btn-row" data-reveal style="--delay: 300ms">
+            <a class="btn btn--dark buy" href={giftUrl} target="_blank" rel="noopener">Buy an eGift card<span class="sr-only"> for Gold Class Nails Banyo (opens Square)</span></a>
+          </div>
+        )}
+      </div>
+      <div class="frame photo" data-reveal="fade">
+        <Image src={photos.festive.src} alt={photos.festive.alt} widths={[500, 900]} sizes="(max-width: 900px) 100vw, 560px" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--butter">
+    <TornEdge color="#feedaf" seed={23} />
+    <div class="container">
+      <h2 class="center section-title" data-reveal>How it works</h2>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="step" data-reveal style={`--delay: ${i * 120}ms`}>
+            <span class="step__n" aria-hidden="true">{s.n}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--taupe">
+    <TornEdge color="#c1b8af" seed={29} />
+    <div class="container">
+      <h2 class="center section-title" data-reveal>Good to know</h2>
+      <div class="cards-2 details">
+        {details.map((d, i) => (
+          <div class="card" data-reveal style={`--delay: ${(i % 2) * 120}ms`}>
+            <h3>{d.title}</h3>
+            <p>{d.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container center">
+      <h2 class="section-title occasions-title" data-reveal>Perfect for</h2>
+      <ul class="occasions" data-reveal style="--delay: 120ms">
+        {occasions.map((o) => <li>{o}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--dark center">
+    <TornEdge color="#4a3c30" seed={31} />
+    <div class="container">
+      <h2 class="cta-title" data-reveal>Ready to make their day?</h2>
+      <p class="lead" data-reveal style="--delay: 120ms">Choose an amount now. Their eGift card is delivered instantly by email.</p>
+      {giftUrl && (
+        <div data-reveal style="--delay: 240ms"><a class="btn btn--yellow" href={giftUrl} target="_blank" rel="noopener">Buy an eGift card<span class="sr-only"> for Gold Class Nails Banyo (opens Square)</span></a></div>
+      )}
+    </div>
+    <TornEdge color="#4a3c30" position="bottom" seed={37} />
+  </section>
+</BaseLayout>
+
+<style>
+  .title { font-size: clamp(40px, 5vw, 60px); margin-bottom: 24px; }
+  .note {
+    display: inline-block;
+    margin: 0 0 26px;
+    padding: 10px 18px;
+    background: #fffdf9;
+    border: 2px solid var(--brown);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .body { max-width: 480px; margin: 0 0 20px; font-size: 16px; }
+  .buy { margin-top: 12px; padding: 16px 36px; font-size: 14px; letter-spacing: 1.6px; }
+  .photo { aspect-ratio: 4 / 5; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .step { background: var(--cream); border-radius: 10px; padding: 36px 30px; }
+  .step__n { display: block; font-family: var(--serif, inherit); font-size: 42px; color: var(--brown-text); margin-bottom: 12px; }
+  .step h3 { font-size: 28px; margin-bottom: 10px; }
+  .step p { margin: 0; font-size: 15px; }
+
+  .details { grid-template-columns: repeat(2, 1fr); max-width: 980px; margin: 0 auto; }
+  .occasions-title { margin-bottom: 32px; }
+  .occasions { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 760px; }
+  .occasions li { padding: 10px 22px; border: 1px solid var(--brown); border-radius: 999px; font-size: 15px; }
+
+  .cta-title { color: var(--cream); margin-bottom: 18px; }
+  .lead { margin-bottom: 34px; }
+
+  @media (max-width: 900px) {
+    .steps, .details { grid-template-columns: 1fr; }
+  }
+</style>
