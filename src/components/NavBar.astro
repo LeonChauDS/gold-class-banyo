@@ -1,13 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-banyo.png';
-import { bookHref, business } from '../data/business';
+import { bookHref } from '../data/business';
 
 const links = [
   { href: '/', label: 'Home' },
   { href: '/about/', label: 'About' },
   { href: '/services/', label: 'Services' },
   { href: '/gallery/', label: 'Gallery' },
+  { href: '/gift-cards/', label: 'Gift Cards' },
   { href: '/contact/', label: 'Contact' },
 ];
 const path = Astro.url.pathname;
@@ -35,9 +36,6 @@ const path = Astro.url.pathname;
           <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
         ))}
         <a class="btn btn--yellow nav__book" href={bookHref}>Booking</a>
-        {business.giftCardUrl && (
-          <a class="btn btn--outline nav__gift" href={business.giftCardUrl} target="_blank" rel="noopener">Gift cards (Banyo only)</a>
-        )}
       </nav>
     </details>
   </div>
@@ -89,8 +87,11 @@ const path = Astro.url.pathname;
   }
   .nav__mobile { display: none; }
 
-  @media (max-width: 1060px) {
+  @media (max-width: 1200px) {
     .nav__desktop { gap: 28px; }
+  }
+  @media (max-width: 1060px) {
+    .nav__desktop { gap: 20px; }
   }
 
   @media (max-width: 900px) {
@@ -124,6 +125,5 @@ const path = Astro.url.pathname;
     }
     .nav__mobile nav a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--line); }
     .nav__mobile .nav__book { margin-top: 16px; }
-    .nav__mobile .nav__gift { margin-top: 10px; }
   }
 </style>

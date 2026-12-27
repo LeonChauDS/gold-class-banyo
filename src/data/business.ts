@@ -49,7 +49,7 @@ export const business = {
 
   // Square eGift Card order page: Square Dashboard > Gift Cards > eGift Cards > copy the
   // order page link. Leave empty to hide every "Gift vouchers" button.
-  giftCardUrl: '',
+  giftCardUrl: 'https://app.squareup.com/gift/MLJGWVKSECBAE/order',
 
   social: {
     instagram: 'https://www.instagram.com/goldclassnailsbanyo',

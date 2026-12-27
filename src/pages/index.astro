@@ -6,26 +6,26 @@ import Carousel from '../components/Carousel.astro';
 import Reviews from '../components/Reviews.astro';
 import GiftCards from '../components/GiftCards.astro';
 import { business, bookHref } from '../data/business';
-import { heroPhoto, gallery } from '../data/gallery';
+import { heroPhoto, gallery, photos } from '../data/gallery';
 
 const signature = [
   {
     name: 'Gel Manicure',
     text: 'Long-lasting shellac / gel polish with our full manicure treatment, finished with a glossy, chip-resistant shine.',
     price: '$55',
-    photo: gallery[3],
+    photo: photos.pinkFrench,
   },
   {
     name: 'Full Set BIAB / Builder Gel',
     text: 'Strong, natural-looking builder gel for strength and healthy nails. Refills $75, overlays $85.',
     price: '$95',
-    photo: gallery[1],
+    photo: photos.whiteFrench,
   },
   {
     name: 'Nail Art / Design',
     text: 'Unique, hand-drawn designs, French tips, ombre and diamantes that celebrate your style.',
     price: 'from $10 each',
-    photo: gallery[0],
+    photo: photos.butterfly,
   },
 ];
 ---
@@ -84,7 +84,7 @@ const signature = [
         <div data-reveal style="--delay: 300ms"><a class="btn btn--outline" href="/about/">Learn more<span class="sr-only"> about Gold Class Banyo</span></a></div>
       </div>
       <div class="frame story__img" data-reveal="fade">
-        <Image src={gallery[4].src} alt={gallery[4].alt} widths={[500, 900]} sizes="(max-width: 900px) 100vw, 560px" />
+        <Image src={photos.burgundyCoffin.src} alt={photos.burgundyCoffin.alt} widths={[500, 900]} sizes="(max-width: 900px) 100vw, 560px" />
       </div>
     </div>
   </section>
