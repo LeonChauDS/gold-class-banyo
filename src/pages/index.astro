@@ -10,9 +10,9 @@ import { heroPhoto, gallery, photos } from '../data/gallery';
 
 const signature = [
   {
-    name: 'Pedicure',
-    text: 'A relaxing soak, gentle exfoliation and tidy cuticles, finished with your choice of polish. Gel pedicure $70.',
-    price: '$60',
+    name: 'Gel X',
+    text: 'Lightweight soft-gel extensions for instant length and shape, ready for colour or nail art. Refills $80.',
+    price: '$90',
     photo: photos.pinkFrench,
   },
   {
@@ -22,9 +22,9 @@ const signature = [
     photo: photos.whiteFrench,
   },
   {
-    name: 'Gel X',
-    text: 'Lightweight soft-gel extensions for instant length and shape, ready for colour or nail art. Refills $80.',
-    price: '$90',
+    name: 'Nail Art / Design',
+    text: 'Unique, hand-drawn designs, French tips, ombre and diamantes that celebrate your style.',
+    price: 'from $10 each',
     photo: photos.butterfly,
   },
 ];
@@ -164,7 +164,8 @@ const signature = [
     .story__title { grid-column: 1; grid-row: 2; align-self: start; margin-bottom: 0; font-size: 34px; }
     .story__img { grid-column: 2; grid-row: 1 / span 2; max-width: none; margin: 0; }
     .story__body { grid-column: 1 / -1; max-width: none; }
-    .story__body:first-of-type { margin-top: 28px; }
+    /* Clear space between the photo and the first paragraph */
+    .story__title + .story__body { margin-top: 36px; }
     .story__text > div { grid-column: 1 / -1; }
   }
 

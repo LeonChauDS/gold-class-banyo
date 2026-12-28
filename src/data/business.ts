@@ -31,7 +31,7 @@ export const business = {
 
   // Google Maps embed (no API key needed). Replace with Share > Embed a map if you prefer.
   mapEmbedUrl:
-    'https://maps.google.com/maps?q=Gold+Class+Nails+Banyo,+221+Tufnell+Rd,+Banyo+QLD+4014&z=16&output=embed',
+    'https://www.google.com/maps?q=Gold+Class+Nails+Banyo,+221+Tufnell+Rd,+Banyo+QLD+4014&z=16&output=embed',
 
   // Square Appointments: Dashboard > Appointments > Online Booking > Channels >
   // Add your booking flow to an existing site > Get embed code.
