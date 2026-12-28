@@ -122,12 +122,12 @@ test('homepage shows the real Google reviews with stars and a link to Google', a
 test('gallery shows every photo with a description, and no removed duplicates', async ({ page }) => {
   await page.goto('/gallery/');
   const imgs = page.locator('main .grid img');
-  await expect(imgs).toHaveCount(15);
+  await expect(imgs).toHaveCount(13);
   for (const alt of await imgs.evaluateAll((els) => els.map((e) => e.getAttribute('alt') ?? ''))) {
     expect(alt.length).toBeGreaterThan(10);
   }
   const html = await page.content();
-  for (const removed of ['red-cow-print-stiletto', 'cow-print-landscape', 'red-black-almond-landscape']) {
+  for (const removed of ['red-cow-print-stiletto', 'cow-print-landscape', 'red-black-almond-landscape', 'classic-red-stiletto', 'gold-foil-french-almond']) {
     expect(html).not.toContain(removed);
   }
 });

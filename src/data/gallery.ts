@@ -2,9 +2,7 @@ import type { ImageMetadata } from 'astro';
 // Studio shots
 import hero from '../assets/gallery/hero-red-cow-print-almond.jpg';
 import goldChromeFrench from '../assets/gallery/gold-chrome-french-stiletto.jpg';
-import classicRed from '../assets/gallery/classic-red-stiletto.jpg';
 import mixedCoffin from '../assets/gallery/mixed-art-long-coffin.jpg';
-import goldFoilFrench from '../assets/gallery/gold-foil-french-almond.jpg';
 import stilettoSatin from '../assets/gallery/stiletto-art-black-satin.jpg';
 // Real sets from the Banyo salon
 import burgundyCoffin from '../assets/gallery/burgundy-tip-coffin-gold-class.jpg';
@@ -36,9 +34,7 @@ export const photos = {
   festive: { src: festive, alt: 'Red, white and black almond nails with hand-drawn festive details' },
   tealFestive: { src: tealFestive, alt: 'Teal chrome coffin nails with hand-painted festive art' },
   goldChromeFrench: { src: goldChromeFrench, alt: 'Stiletto French tips with gold chrome swirl detail' },
-  classicRed: { src: classicRed, alt: 'Glossy classic red stiletto nails' },
   mixedCoffin: { src: mixedCoffin, alt: 'Long coffin nails with stars, animal print and burgundy accents' },
-  goldFoilFrench: { src: goldFoilFrench, alt: 'Natural almond nails with white French tips and gold foil' },
   stilettoSatin: { src: stilettoSatin, alt: 'Red and cow print stiletto nail art on black satin' },
 } satisfies Record<string, Photo>;
 
@@ -49,13 +45,11 @@ export const gallery: Photo[] = [
   photos.goldChromeFrench,
   photos.orangeFrench,
   photos.christmas,
-  photos.classicRed,
   photos.leopard,
   photos.burgundyCoffin,
   photos.mixedCoffin,
   photos.pinkFrench,
   photos.tealFestive,
-  photos.goldFoilFrench,
   photos.festive,
   photos.whiteFrench,
   photos.stilettoSatin,
