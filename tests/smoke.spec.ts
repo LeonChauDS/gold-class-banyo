@@ -99,7 +99,7 @@ test('footer map loads only when tapped (keeps pages fast)', async ({ page }) =>
   const footer = page.locator('footer');
   await expect(footer.locator('iframe')).toHaveCount(0);
   await footer.locator('[data-map-src]').click();
-  await expect(footer.locator('iframe')).toHaveAttribute('src', /maps\.google\.com/);
+  await expect(footer.locator('iframe')).toHaveAttribute('src', /google\.com\/maps/);
 });
 
 test('footer opening hours show am/pm', async ({ page }) => {
