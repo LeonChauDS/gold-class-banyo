@@ -10,9 +10,9 @@ import { heroPhoto, gallery, photos } from '../data/gallery';
 
 const signature = [
   {
-    name: 'Gel Manicure',
-    text: 'Long-lasting shellac / gel polish with our full manicure treatment, finished with a glossy, chip-resistant shine.',
-    price: '$55',
+    name: 'Pedicure',
+    text: 'A relaxing soak, gentle exfoliation and tidy cuticles, finished with your choice of polish. Gel pedicure $70.',
+    price: '$60',
     photo: photos.pinkFrench,
   },
   {
@@ -22,9 +22,9 @@ const signature = [
     photo: photos.whiteFrench,
   },
   {
-    name: 'Nail Art / Design',
-    text: 'Unique, hand-drawn designs, French tips, ombre and diamantes that celebrate your style.',
-    price: 'from $10 each',
+    name: 'Gel X',
+    text: 'Lightweight soft-gel extensions for instant length and shape, ready for colour or nail art. Refills $80.',
+    price: '$90',
     photo: photos.butterfly,
   },
 ];
@@ -77,8 +77,8 @@ const signature = [
   <!-- Our story (about) -->
   <section class="section section--taupe story">
     <TornEdge color="#c1b8af" seed={3} />
-    <div class="container split">
-      <div>
+    <div class="container split story__split">
+      <div class="story__text">
         <p class="label" data-reveal>Our story</p>
         <h2 class="story__title" data-reveal style="--delay: 100ms">A Gentle<br />Pace in<br />Banyo</h2>
         <p class="story__body" data-reveal style="--delay: 200ms">We are a boutique neighbourhood nail salon in Banyo, Brisbane, part of the Gold Class family. Our vision is centred on refined elegance and mindful care, creating a peaceful escape for your hands.</p>
@@ -152,6 +152,21 @@ const signature = [
   .story__title { margin-bottom: 30px; }
   .story__body { max-width: 400px; color: var(--ink); margin: 0 0 22px; font-size: 15px; }
   .story__img { aspect-ratio: 4 / 5; }
+  /* Keep the top of the photo (and its watermark) in view */
+  .story__img :global(img) { object-position: center top; }
+
+  /* Phones: heading and photo side by side, the paragraphs full width underneath */
+  @media (max-width: 600px) {
+    .story__split { display: grid; grid-template-columns: minmax(0, 1fr) 42%; column-gap: 20px; align-items: center; }
+    .story__text { display: contents; }
+    .story__split { row-gap: 0; }
+    .story__split .label { grid-column: 1; grid-row: 1; align-self: end; margin-bottom: 12px; }
+    .story__title { grid-column: 1; grid-row: 2; align-self: start; margin-bottom: 0; font-size: 34px; }
+    .story__img { grid-column: 2; grid-row: 1 / span 2; max-width: none; margin: 0; }
+    .story__body { grid-column: 1 / -1; max-width: none; }
+    .story__body:first-of-type { margin-top: 28px; }
+    .story__text > div { grid-column: 1 / -1; }
+  }
 
   .art__more { display: flex; justify-content: flex-end; margin-top: 40px; }
 
