@@ -21,7 +21,7 @@
       ]
     },
     {
-      "name": "Extension",
+      "name": "Extensions",
       "items": [
         { "name": "Full Set Acrylic", "price": "$85" },
         { "name": "Full Set BIAB / Builder Gel", "price": "$95" },
@@ -52,15 +52,15 @@
         { "name": "Acrylic", "price": "$30" },
         { "name": "BIAB / Builder Gel", "price": "$30" },
         { "name": "Shellac / Gel", "price": "$20" },
-        { "name": "Shellac / Gel Removal & Reapplied", "price": "$5" }
+        { "name": "Shellac / Gel Removal & Reapplication", "price": "$5" }
       ]
     },
     {
       "name": "Additional Services",
       "items": [
-        { "name": "White French Tip (hand-drawn)", "price": "from $25" },
+        { "name": "White French Tip (hand-drawn)", "price": "$25" },
         { "name": "Long", "price": "$10" },
-        { "name": "Nail Art / Design", "price": "from $10 each" },
+        { "name": "Nail Art / Design", "price": "$10 each" },
         { "name": "Ombre", "price": "$30" },
         { "name": "Diamantes", "price": "$1 each" },
         { "name": "Repair", "price": "$10" },

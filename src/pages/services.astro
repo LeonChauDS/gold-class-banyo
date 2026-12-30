@@ -1,13 +1,16 @@
 ---
+// Prices are "from" prices: extra length, nail art or add-ons cost more. "From" is shown once,
+// at the top of each price column (and read out before each price by screen readers),
+// so services.json only holds the amounts.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import TornEdge from '../components/TornEdge.astro';
+import GoldRule from '../components/GoldRule.astro';
 import services from '../data/services.json';
 import { bookHref } from '../data/business';
 ---
 
 <BaseLayout
   title="Services & Prices"
-  description="Gold Class Banyo price list: manicures $45, gel manicures $55, acrylic full sets $85, BIAB full sets $95, pedicures, refills, removals and nail art."
+  description="Gold Class Banyo price list: manicures from $45, gel manicures from $55, acrylic full sets from $85, BIAB full sets from $95, pedicures, refills, removals and nail art."
 >
   <section class="section center intro">
     <div class="container">
@@ -18,17 +21,20 @@ import { bookHref } from '../data/business';
   </section>
 
   <section class="section section--taupe">
-    <TornEdge color="#c1b8af" seed={5} />
+    <GoldRule />
     <div class="container menu">
       {services.categories.map((cat, i) => (
         <div class="menu__group card" data-reveal style={`--delay: ${(i % 2) * 100}ms`}>
-          <h2>{cat.name}</h2>
+          <div class="menu__head">
+            <h2>{cat.name}</h2>
+            <span class="menu__from" aria-hidden="true">From</span>
+          </div>
           <ul>
             {cat.items.map((item) => (
               <li>
                 <span>{item.name}</span>
                 <span class="menu__dots" aria-hidden="true"></span>
-                <span class="menu__price">{item.price}</span>
+                <span class="menu__price"><span class="sr-only">from </span>{item.price}</span>
               </li>
             ))}
           </ul>
@@ -39,18 +45,21 @@ import { bookHref } from '../data/business';
       <p class="menu__note" data-reveal>{services.note}</p>
       <div data-reveal><a class="btn btn--yellow" href={bookHref}>Book now</a></div>
     </div>
-    <TornEdge color="#c1b8af" position="bottom" seed={9} />
+    <GoldRule position="bottom" />
   </section>
 </BaseLayout>
 
 <style>
   .intro h1 { margin-bottom: 18px; }
   .menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 36px; margin-bottom: 48px; }
-  .menu__group h2 { font-size: 30px; margin-bottom: 20px; }
+  .menu__head { display: flex; align-items: last baseline; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+  .menu__group h2 { font-size: 30px; }
+  .menu__from { font-size: 15px; font-weight: 500; color: var(--brown-text); }
   ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
   li { display: flex; align-items: baseline; gap: 8px; font-size: 15px; }
   .menu__dots { flex: 1; border-bottom: 1px dotted rgba(62, 55, 48, 0.35); transform: translateY(-4px); }
   .menu__price { font-family: var(--serif); font-size: 20px; color: var(--brown-text); white-space: nowrap; }
   .menu__note { font-size: 14px; margin: 0 0 26px; }
+  @media (max-width: 900px) { .menu__group h2 { font-size: 26px; } }
   @media (max-width: 760px) { .menu { grid-template-columns: 1fr; } }
 </style>

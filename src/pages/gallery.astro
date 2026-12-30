@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import TornEdge from '../components/TornEdge.astro';
+import GoldRule from '../components/GoldRule.astro';
 import { gallery, heroPhoto } from '../data/gallery';
 import { bookHref } from '../data/business';
 
@@ -21,7 +21,7 @@ const photos = [heroPhoto, ...gallery];
   </section>
 
   <section class="section section--butter">
-    <TornEdge color="#feedaf" seed={7} />
+    <GoldRule />
     <div class="container">
       <div class="grid">
         {photos.map((p, i) => (
@@ -32,7 +32,7 @@ const photos = [heroPhoto, ...gallery];
       </div>
       <p class="center more" data-reveal><a class="btn btn--dark" href={bookHref}>Book your set</a></p>
     </div>
-    <TornEdge color="#feedaf" position="bottom" seed={2} />
+    <GoldRule position="bottom" />
   </section>
 </BaseLayout>
 

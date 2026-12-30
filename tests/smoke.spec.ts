@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { business } from '../src/data/business';
+import { reviews } from '../src/data/reviews';
 
 const pages = ['/', '/services/', '/gallery/', '/about/', '/contact/', '/book/', '/gift-cards/'];
 
@@ -68,6 +69,34 @@ test('services page lists every category with prices', async ({ page }) => {
   await expect(page.locator('.menu__price').first()).toHaveText(/\$\d+/);
 });
 
+test('services page shows "From" at the top of every price column', async ({ page }) => {
+  await page.goto('/services/');
+  await expect(page.locator('.menu__from')).toHaveCount(7);
+  await expect(page.locator('.menu__from').first()).toBeVisible();
+});
+
+test('homepage signature prices sit on one line', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, 'cards are stacked on phones');
+  for (const width of [1440, 1024, 768]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const tops = await page.locator('.signature__price').evaluateAll((els) => els.map((e) => (e as HTMLElement).offsetTop));
+    expect(Math.max(...tops) - Math.min(...tops)).toBeLessThanOrEqual(1);
+  }
+});
+
+test('every price says "from"', async ({ page }) => {
+  for (const [path, selector] of [['/', '.signature__price'], ['/services/', '.menu__price']]) {
+    await page.goto(path);
+    const prices = await page.locator(selector).allTextContents();
+    expect(prices.length).toBeGreaterThan(2);
+    for (const p of prices) expect(p.trim()).toMatch(/^from \$\d+/);
+    // No bare dollar amount anywhere else in the page text either.
+    const text = (await page.locator('main').textContent())!.replace(/\s+/g, ' ');
+    expect(text.match(/(?<!from )\$\d+/gi)).toBeNull();
+  }
+});
+
 test('booking area shows the Square widget or a clear fallback', async ({ page }) => {
   await page.goto('/book/');
   const booking = page.getByTestId('booking');
@@ -114,9 +143,46 @@ test('homepage shows the real Google reviews with stars and a link to Google', a
   const section = page.locator('.reviews');
   await expect(section.locator('.reviews__card')).toHaveCount(6);
   await expect(section).toContainText('Loved by Banyo locals');
-  await expect(section).toContainText(`Based on ${business.google.reviewCount} Google reviews`);
-  await expect(section.locator('.reviews__card').first()).toContainText('Aunty Beavs');
+  // No rating or review count in the text: they go out of date (the Google map shows them live).
+  await expect(section).not.toContainText(/based on \d+/i);
+  // Cards don't name the customer.
+  for (const r of reviews) await expect(section).not.toContainText(r.name);
   await expect(section.getByRole('link', { name: /read more reviews/i })).toHaveAttribute('href', /google\.com\/maps/);
+});
+
+test('a long review opens in full and closes again', async ({ page }) => {
+  await page.goto('/');
+  const card = page.locator('.reviews__card').first();
+  const text = card.locator('blockquote');
+  const more = card.locator('[data-review-more]');
+  await more.scrollIntoViewIfNeeded();
+  const short = (await text.boundingBox())!.height;
+  await more.click();
+  await expect(more).toHaveText('Show less');
+  expect((await text.boundingBox())!.height).toBeGreaterThan(short);
+  await more.click();
+  await expect(more).toHaveText('Read full review');
+});
+
+test('homepage opens with the shop front photo', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.hero__photo img')).toHaveAttribute('alt', /shop front/);
+  await expect(page.locator('.hero__photo img')).toBeInViewport();
+});
+
+test('shop front photo stays still while the page scrolls (desktop only)', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const img = page.locator('.hero__photo img');
+  const before = (await img.boundingBox())!.y;
+  await page.evaluate(() => window.scrollTo({ top: 300, behavior: 'instant' }));
+  await expect.poll(async () => Math.round(before - (await img.boundingBox())!.y)).toBe(isMobile ? 300 : 0);
+});
+
+test('footer keeps "221 Tufnell Road" on one line', async ({ page }) => {
+  await page.goto('/');
+  const road = page.locator('.footer__road');
+  await expect(road).toHaveText('221 Tufnell Road,');
+  expect(await road.evaluate((el) => el.getClientRects().length)).toBe(1);
 });
 
 test('gallery shows every photo with a description, and no removed duplicates', async ({ page }) => {
