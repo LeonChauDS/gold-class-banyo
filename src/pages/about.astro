@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import TornEdge from '../components/TornEdge.astro';
+import GoldRule from '../components/GoldRule.astro';
 import { photos } from '../data/gallery';
 import { bookHref } from '../data/business';
 
@@ -32,7 +32,7 @@ const values = [
   </section>
 
   <section class="section section--taupe">
-    <TornEdge color="#c1b8af" seed={3} />
+    <GoldRule />
     <div class="container">
       <h2 class="center section-title" data-reveal>Why Choose Us</h2>
       <div class="cards-2">
@@ -47,13 +47,12 @@ const values = [
   </section>
 
   <section class="section section--dark center">
-    <TornEdge color="#4a3c30" seed={11} />
+    <GoldRule />
     <div class="container">
-      <h2 class="cta-title" data-reveal>Come see us in Banyo</h2>
+      <h2 class="cta-title" data-reveal>Come and see us in Banyo</h2>
       <p class="lead" data-reveal style="--delay: 120ms">At Gold Class Banyo, it's never just a manicure. It's a moment to feel looked after.</p>
       <div data-reveal style="--delay: 240ms"><a class="btn btn--yellow" href={bookHref}>Book now</a></div>
     </div>
-    <TornEdge color="#4a3c30" position="bottom" seed={13} />
   </section>
 </BaseLayout>
 

@@ -4,6 +4,8 @@ import logo from '../assets/logo-banyo.png';
 import { business, bookHref, phoneText } from '../data/business';
 
 const a = business.address;
+// Break the address before the street number, so "221 Tufnell Road" stays on one line.
+const [shop, road] = a.street.split(/, (?=\d)/);
 const year = new Date().getFullYear();
 ---
 
@@ -11,7 +13,7 @@ const year = new Date().getFullYear();
   <div class="container footer__grid">
     <div class="footer__col" data-reveal>
       <Image src={logo} alt="Gold Class Nails Banyo" width={400} class="footer__logo" />
-      <p>{a.street},<br />{a.suburb} {a.state} {a.postcode}<br />Australia</p>
+      <p>{shop},<br /><span class="footer__road">{road},</span><br />{a.suburb} {a.state} {a.postcode}<br />Australia</p>
       <p>
         <a href={`mailto:${business.email}`}>{business.email}</a><br />
         <a href={`tel:${business.phoneE164}`}>{phoneText}</a>
@@ -90,6 +92,7 @@ const year = new Date().getFullYear();
   }
   .footer__logo { height: 50px; width: auto; margin: -5px 0 21px -6px; }
   .footer__col p { margin: 0 0 18px; }
+  .footer__road { white-space: nowrap; }
   .footer__col a { text-decoration: none; }
   .footer__col a:hover { text-decoration: underline; }
   .footer__heading { font-size: 17px; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 14px !important; }

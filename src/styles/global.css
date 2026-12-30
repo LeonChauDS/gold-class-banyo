@@ -1,5 +1,5 @@
 /* Gold Class Banyo design, matched to the approved Wix draft:
-   cream page, butter-yellow cards, taupe and dark-brown bands with torn-paper edges,
+   cream page, butter-yellow cards, taupe and dark-brown bands divided by a fine gold line,
    thin high-contrast serif headings, yellow pill buttons. */
 :root {
   --cream: #fef7f0;
@@ -67,6 +67,9 @@ h3 { font-size: 26px; }
 .lead { font-size: 17px; color: var(--muted); max-width: 460px; }
 .center .lead { margin-left: auto; margin-right: auto; }
 .section--dark .lead { color: rgba(254, 247, 240, 0.8); }
+
+/* Small "from" in front of a price */
+.price-from { font-family: var(--sans); font-size: 13px; letter-spacing: 0.2px; color: var(--muted); }
 
 /* Pill buttons */
 .btn {

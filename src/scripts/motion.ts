@@ -32,7 +32,7 @@ if (!reduce && 'IntersectionObserver' in window) {
 const fixedEls = Array.from(document.querySelectorAll<HTMLElement>('[data-fixed]'));
 if (!reduce && fixedEls.length) {
   const header = document.querySelector<HTMLElement>('.nav');
-  // Phones and tablets show the hero photo full-screen behind the text instead, so no pinning there.
+  // Phones and tablets show the photo above the text instead, so no pinning there.
   const small = window.matchMedia('(max-width: 900px)');
   let ticking = false;
   const update = () => {

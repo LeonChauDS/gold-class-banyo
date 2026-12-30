@@ -1,13 +1,13 @@
 ---
 // Gift card section: links to the Square eGift Card order page.
 // Hidden until business.giftCardUrl is set.
-import TornEdge from './TornEdge.astro';
+import GoldRule from './GoldRule.astro';
 import { business } from '../data/business';
 ---
 
 {business.giftCardUrl && (
   <section class="section gift" aria-labelledby="gift-title">
-    <TornEdge color="#fef7f0" seed={19} />
+    <GoldRule />
     <div class="container">
       <div class="gift__panel">
         <p class="label gift__label" data-reveal>eGift cards</p>

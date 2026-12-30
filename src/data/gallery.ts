@@ -1,4 +1,7 @@
 import type { ImageMetadata } from 'astro';
+// The Banyo salon itself
+import shopFront from '../assets/gallery/salon-shop-front.jpg';
+import lounge from '../assets/gallery/salon-lounge.jpg';
 // Studio shots
 import hero from '../assets/gallery/hero-red-cow-print-almond.jpg';
 import goldChromeFrench from '../assets/gallery/gold-chrome-french-stiletto.jpg';
@@ -17,6 +20,13 @@ import tealFestive from '../assets/gallery/teal-festive-coffin.jpg';
 
 export type Photo = { src: ImageMetadata; alt: string };
 
+// The salon: top of the homepage, and "Our story" on the homepage.
+export const salon = {
+  shopFront: { src: shopFront, alt: 'The Gold Class Nails Banyo shop front, with its lit sign, manicure tables, spa pedicure chairs and tan leather sofa' },
+  lounge: { src: lounge, alt: 'Inside the Banyo salon: the lit gold arch with our logo, a tan leather sofa and orchids' },
+} satisfies Record<string, Photo>;
+
+// First photo in the gallery and the homepage carousel.
 export const heroPhoto: Photo = {
   src: hero,
   alt: 'Long almond nails with deep red textured accents and black-and-white cow print',
