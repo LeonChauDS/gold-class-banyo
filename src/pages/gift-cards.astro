@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import TornEdge from '../components/TornEdge.astro';
+import GoldRule from '../components/GoldRule.astro';
 import { photos } from '../data/gallery';
 import { business, phoneText } from '../data/business';
 
@@ -54,7 +54,7 @@ const giftUrl = business.giftCardUrl;
   </section>
 
   <section class="section section--butter">
-    <TornEdge color="#feedaf" seed={23} />
+    <GoldRule />
     <div class="container">
       <h2 class="center section-title" data-reveal>How it works</h2>
       <ol class="steps">
@@ -70,7 +70,7 @@ const giftUrl = business.giftCardUrl;
   </section>
 
   <section class="section section--taupe">
-    <TornEdge color="#c1b8af" seed={29} />
+    <GoldRule />
     <div class="container">
       <h2 class="center section-title" data-reveal>Good to know</h2>
       <div class="cards-2 details">
@@ -85,6 +85,7 @@ const giftUrl = business.giftCardUrl;
   </section>
 
   <section class="section">
+    <GoldRule />
     <div class="container center">
       <h2 class="section-title occasions-title" data-reveal>Perfect for</h2>
       <ul class="occasions" data-reveal style="--delay: 120ms">
@@ -94,7 +95,7 @@ const giftUrl = business.giftCardUrl;
   </section>
 
   <section class="section section--dark center">
-    <TornEdge color="#4a3c30" seed={31} />
+    <GoldRule />
     <div class="container">
       <h2 class="cta-title" data-reveal>Ready to make their day?</h2>
       <p class="lead" data-reveal style="--delay: 120ms">Choose an amount now. Their eGift card is delivered instantly by email.</p>
@@ -102,7 +103,6 @@ const giftUrl = business.giftCardUrl;
         <div data-reveal style="--delay: 240ms"><a class="btn btn--yellow" href={giftUrl} target="_blank" rel="noopener">Buy an eGift card<span class="sr-only"> for Gold Class Nails Banyo (opens Square)</span></a></div>
       )}
     </div>
-    <TornEdge color="#4a3c30" position="bottom" seed={37} />
   </section>
 </BaseLayout>
 

@@ -1,30 +1,30 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import TornEdge from '../components/TornEdge.astro';
+import GoldRule from '../components/GoldRule.astro';
 import Carousel from '../components/Carousel.astro';
 import Reviews from '../components/Reviews.astro';
 import GiftCards from '../components/GiftCards.astro';
 import { business, bookHref } from '../data/business';
-import { heroPhoto, gallery, photos } from '../data/gallery';
+import { heroPhoto, gallery, photos, salon } from '../data/gallery';
 
 const signature = [
   {
     name: 'Gel X',
-    text: 'Lightweight soft-gel extensions for instant length and shape, ready for colour or nail art. Refills $80.',
+    text: 'Lightweight soft-gel extensions for instant length and shape, ready for colour or nail art. Refills from\u00a0$80.',
     price: '$90',
     photo: photos.pinkFrench,
   },
   {
     name: 'Full Set BIAB / Builder Gel',
-    text: 'Strong, natural-looking builder gel for strength and healthy nails. Refills $75, overlays $85.',
+    text: 'Strong, natural-looking builder gel for strength and healthy nails. Refills from\u00a0$75, overlays from\u00a0$85.',
     price: '$95',
     photo: photos.whiteFrench,
   },
   {
     name: 'Nail Art / Design',
     text: 'Unique, hand-drawn designs, French tips, ombre and diamantes that celebrate your style.',
-    price: 'from $10 each',
+    price: '$10 each',
     photo: photos.butterfly,
   },
 ];
@@ -38,6 +38,7 @@ const signature = [
   <section class="hero">
     <div class="hero__strip" aria-hidden="true"></div>
     <div class="hero__text">
+      <div class="hero__rule"><GoldRule /></div>
       <p class="hero__eyebrow" data-reveal>Banyo · Brisbane</p>
       <h1 data-reveal>Gold <br />Class <br />Nails <br />Banyo</h1>
       <p class="hero__lead" data-reveal style="--delay: 150ms">A boutique neighbourhood nail sanctuary in Banyo, Brisbane. We offer unhurried, quiet luxury services including manicures, pedicures, and hand-painted nail art.</p>
@@ -45,10 +46,9 @@ const signature = [
         <a class="btn btn--yellow" href={bookHref}>Book Appointment</a>
         <a class="btn btn--yellow" href="/services/">Our Services</a>
       </div>
-      <p class="hero__rating" data-reveal style="--delay: 400ms"><span aria-hidden="true">★★★★★</span> {business.google.rating} from {business.google.reviewCount} Google reviews</p>
     </div>
     <div class="hero__photo frame" data-reveal="fade">
-      <Image src={heroPhoto.src} alt={heroPhoto.alt} widths={[600, 900, 1120]} sizes="(max-width: 900px) 100vw, 58vw" loading="eager" fetchpriority="high" data-fixed />
+      <Image src={salon.shopFront.src} alt={salon.shopFront.alt} widths={[600, 800, 1000, 1387]} quality={68} sizes="(max-width: 600px) 137vw, (max-width: 900px) 100vw, (max-width: 1440px) 62vw, 900px" loading="eager" fetchpriority="high" data-fixed />
     </div>
   </section>
 
@@ -64,19 +64,19 @@ const signature = [
             </div>
             <h3>{s.name}</h3>
             <p>{s.text}</p>
-            <p class="signature__price">{s.price}</p>
+            <p class="signature__price"><span class="price-from">from</span> {s.price}</p>
           </article>
         ))}
       </div>
       <div class="signature__more" data-reveal>
-        <a class="btn btn--outline" href={bookHref}>Book visit<span class="sr-only"> for a signature service</span></a>
+        <a class="btn btn--outline" href={bookHref}>Book a visit<span class="sr-only"> for a signature service</span></a>
       </div>
     </div>
   </section>
 
   <!-- Our story (about) -->
   <section class="section section--taupe story">
-    <TornEdge color="#c1b8af" seed={3} />
+    <GoldRule />
     <div class="container split story__split">
       <div class="story__text">
         <p class="label" data-reveal>Our story</p>
@@ -86,14 +86,14 @@ const signature = [
         <div data-reveal style="--delay: 300ms"><a class="btn btn--outline" href="/about/">Learn more<span class="sr-only"> about Gold Class Banyo</span></a></div>
       </div>
       <div class="frame story__img" data-reveal="fade">
-        <Image src={photos.burgundyCoffin.src} alt={photos.burgundyCoffin.alt} widths={[500, 900]} sizes="(max-width: 900px) 100vw, 560px" />
+        <Image src={salon.lounge.src} alt={salon.lounge.alt} widths={[500, 900]} sizes="(max-width: 900px) 100vw, 560px" />
       </div>
     </div>
   </section>
 
   <!-- The art of hands (gallery) -->
   <section class="section section--butter art">
-    <TornEdge color="#feedaf" seed={7} />
+    <GoldRule />
     <div class="container">
       <h2 class="center section-title" data-reveal>The Art of Hands</h2>
       <div data-reveal style="--delay: 120ms">
@@ -113,40 +113,43 @@ const signature = [
 
   <!-- Call to action -->
   <section class="section section--dark cta">
-    <TornEdge color="#4a3c30" seed={11} />
+    <GoldRule />
     <div class="container center">
       <h2 data-reveal>Ready for your next appointment?</h2>
       <p class="lead" data-reveal style="--delay: 120ms">Book online or give us a call. Walk-ins welcome, bookings recommended.</p>
       <div data-reveal style="--delay: 240ms"><a class="btn btn--yellow" href={bookHref}>Book now</a></div>
     </div>
-    <TornEdge color="#4a3c30" position="bottom" seed={13} />
   </section>
 </BaseLayout>
 
 <style>
-  /* Hero: brown strip, big stacked headline, photo on the right */
+  /* Hero: brown strip, big stacked headline, shop front photo on the right */
   .hero {
     display: grid;
-    grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.45fr);
-    gap: 0 56px;
+    grid-template-columns: 56px minmax(0, 1fr) minmax(0, 62.5%);
     max-width: 1440px;
+    min-height: min(46.875vw, 675px);
     margin: 0 auto;
-    min-height: min(80vh, 760px);
-    padding-right: 32px;
   }
   .hero__strip { background: var(--brown); }
-  .hero__text { align-self: center; padding: 40px 0; }
+  .hero__text { align-self: center; padding: 48px 32px 48px clamp(28px, 4vw, 56px); position: relative; }
   .hero__text h1 { font-size: clamp(48px, 5.6vw, 80px); line-height: 1.02; margin-bottom: 24px; }
   .hero__lead { max-width: 340px; margin: 0 0 26px; font-size: 15px; }
-  .hero__photo { border-radius: 0; min-height: 420px; position: relative; }
-  .hero__photo :global(img) { object-position: center; will-change: transform; }
-  .hero__eyebrow, .hero__rating { display: none; }
+  .hero__photo { border-radius: 0; position: relative; }
+  /* Line up with the left edge, so the "G" of the wall sign is never cut off on narrower screens */
+  .hero__photo :global(img) { position: absolute; inset: 0; object-position: left center; will-change: transform; }
+  .hero__eyebrow, .hero__rule { display: none; }
 
   .signature__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
   .signature__img { aspect-ratio: 3 / 4; margin-bottom: 20px; border-radius: 0; }
   .signature__item h3 { margin-bottom: 10px; }
   .signature__item p { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
   .signature__price { font-family: var(--serif); font-size: 19px !important; color: var(--brown-text) !important; }
+  /* Computers and tablets: push the price to the bottom, so all three sit on one line */
+  @media (min-width: 601px) {
+    .signature__item { display: flex; flex-direction: column; }
+    .signature__item .signature__price { margin-top: auto; }
+  }
   .signature__more { display: flex; justify-content: flex-end; margin-top: 28px; }
 
   .story__title { margin-bottom: 30px; }
@@ -174,67 +177,29 @@ const signature = [
   .cta h2 { color: var(--cream); margin-bottom: 18px; }
   .cta .lead { margin-bottom: 34px; }
 
-  @keyframes hero-zoom {
-    from { transform: scale(1.12); }
-    to { transform: scale(1); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hero__photo :global(img) { animation: none !important; }
-  }
-
   @media (max-width: 900px) {
-    /* Tablets and phones: full-screen photo with the text laid over it */
-    .hero {
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      min-height: clamp(560px, calc(100svh - 64px), 860px);
-      padding: 0;
-      background: var(--dark);
-    }
+    /* Tablets and phones: the shop front photo on top (so the sign stays readable), text underneath */
+    .hero { display: flex; flex-direction: column; min-height: 0; }
     .hero__strip { display: none; }
-    .hero__photo { position: absolute; inset: 0; height: auto; min-height: 0; margin: 0; z-index: 0; }
-    .hero__photo :global(img) {
-      object-position: 67% bottom;
-      transform: none !important;
-      animation: hero-zoom 14s cubic-bezier(0.2, 0.6, 0.2, 1) both;
-    }
-    /* Warm tint so the white text is easy to read over any part of the photo */
-    .hero__photo::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, rgba(62, 45, 32, 0.55) 0%, rgba(62, 45, 32, 0.25) 45%, rgba(62, 45, 32, 0.7) 100%),
-        rgba(142, 105, 76, 0.28);
-    }
-    .hero__text { position: relative; z-index: 1; padding: 72px 32px 96px; max-width: 560px; color: var(--cream); }
-    .hero__eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin: 0 0 18px;
-      font-size: 12px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--yellow);
-    }
-    .hero__eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--yellow); }
-    .hero__text h1 { color: var(--cream); font-size: clamp(46px, 9vw, 76px); line-height: 1.04; }
+    .hero__photo :global(img) { transform: none !important; }
+    .hero__photo { order: -1; width: 100%; aspect-ratio: 4 / 3; }
+    .hero__rule { display: block; position: absolute; top: 0; left: 0; right: 0; }
+    .hero__text { align-self: stretch; padding: 52px 32px 24px; }
+    .hero__eyebrow { display: block; margin: 0 0 14px; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--brown-text); }
+    .hero__text h1 { font-size: clamp(46px, 9vw, 72px); line-height: 1.04; margin-bottom: 18px; }
     .hero__text h1 br { display: none; }
-    .hero__lead { color: rgba(254, 247, 240, 0.92); font-size: 16px; max-width: 420px; }
-    .hero__rating { display: block; margin: 26px 0 0; font-size: 13px; letter-spacing: 0.4px; color: rgba(254, 247, 240, 0.9); }
-    .hero__rating span { color: var(--yellow); letter-spacing: 2px; margin-right: 6px; }
+    .hero__lead { font-size: 16px; max-width: 520px; }
     .signature__grid { gap: 20px; }
     .signature__item h3 { font-size: 24px; }
   }
 
   /* Phones: each signature menu becomes a compact row, small photo on the left */
   @media (max-width: 600px) {
-    .hero__text { padding: 56px 24px 88px; }
-    .hero .btn-row { flex-direction: column; align-items: flex-start; }
-    .hero .btn-row .btn { min-width: 220px; }
+    .hero__photo { aspect-ratio: 39 / 40; }
+    .hero__photo :global(img) { object-position: 53% top; }
+    .hero__text { padding: 44px 24px 0; }
+    .hero .btn-row { flex-direction: column; gap: 12px; }
+    .hero .btn-row .btn { min-height: 48px; font-size: 15px; }
     .signature__grid { grid-template-columns: 1fr; gap: 24px; }
     .signature__item {
       display: grid;

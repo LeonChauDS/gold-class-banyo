@@ -40,11 +40,10 @@ export const business = {
   // Your Square online booking site link, used as a fallback under the widget.
   squareBookingSiteUrl: 'https://app.squareup.com/appointments/book/2soufnz61kwqp9/LE95CP977WX2A/start',
 
-  // Google Business Profile. Update the rating and count now and then so they stay accurate.
+  // Google Business Profile. The rating and review count are deliberately not shown on the
+  // site, so there is nothing to update by hand: the Google map shows the live figures.
   google: {
     placeId: 'ChIJ71Ny3NHjk2sRJnIU4yOjceA',
-    rating: '4.9',
-    reviewCount: '168', // as shown on Google, 27 December 2026
   },
 
   // Square eGift Card order page: Square Dashboard > Gift Cards > eGift Cards > copy the
