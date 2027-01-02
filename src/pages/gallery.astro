@@ -2,10 +2,8 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GoldRule from '../components/GoldRule.astro';
-import { gallery, heroPhoto } from '../data/gallery';
+import { gallery } from '../data/gallery';
 import { bookHref } from '../data/business';
-
-const photos = [heroPhoto, ...gallery];
 ---
 
 <BaseLayout
@@ -24,7 +22,7 @@ const photos = [heroPhoto, ...gallery];
     <GoldRule />
     <div class="container">
       <div class="grid">
-        {photos.map((p, i) => (
+        {gallery.map((p, i) => (
           <div class="frame grid__item" data-reveal style={`--delay: ${(i % 3) * 100}ms`}>
             <Image src={p.src} alt={p.alt} widths={[360, 700]} sizes="(max-width: 760px) 50vw, 380px" />
           </div>
