@@ -7,7 +7,7 @@ interface Props {
 const { position = 'top' } = Astro.props;
 ---
 
-<div class={`rule rule--${position}`} aria-hidden="true">
+<div class={`rule rule--${position}`} aria-hidden="true" data-rule>
   <span></span>
   <svg viewBox="0 0 20 20" width="24" height="24">
     <rect x="4.5" y="4.5" width="11" height="11" transform="rotate(45 10 10)" fill="#fef7f0" stroke="#b8923f" stroke-width="1.4" />
@@ -22,4 +22,10 @@ const { position = 'top' } = Astro.props;
   .rule--bottom { bottom: -12px; }
   .rule span { flex: 1; height: 2px; background: #b8923f; }
   .rule svg { flex: none; display: block; }
+  /* The line draws itself outwards from the diamond, once, when it comes into view */
+  .rule span { transition: transform 2.1s cubic-bezier(0.3, 0.6, 0.3, 1); transform-origin: left; }
+  .rule span:first-child { transform-origin: right; }
+  .rule svg { transition: transform 1s var(--ease), opacity 0.5s; }
+  :global(.reveal-ready) .rule:not(:global(.is-drawn)) span { transform: scaleX(0); }
+  :global(.reveal-ready) .rule:not(:global(.is-drawn)) svg { transform: scale(0.4) rotate(-90deg); opacity: 0; }
 </style>

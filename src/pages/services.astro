@@ -24,10 +24,11 @@ import { bookHref } from '../data/business';
     <GoldRule />
     <div class="container menu">
       {services.categories.map((cat, i) => (
-        <div class="menu__group card" data-reveal style={`--delay: ${(i % 2) * 100}ms`}>
+        <div class={`menu__group card${i === services.categories.length - 1 && i % 2 === 0 ? ' menu__group--wide' : ''}`} data-reveal style={`--delay: ${(i % 2) * 100}ms`}>
           <div class="menu__head">
             <h2>{cat.name}</h2>
             <span class="menu__from" aria-hidden="true">From</span>
+            <span class="menu__from menu__from--second" aria-hidden="true">From</span>
           </div>
           <ul>
             {cat.items.map((item) => (
@@ -61,5 +62,16 @@ import { bookHref } from '../data/business';
   .menu__price { font-family: var(--serif); font-size: 20px; color: var(--brown-text); white-space: nowrap; }
   .menu__note { font-size: 14px; margin: 0 0 26px; }
   @media (max-width: 900px) { .menu__group h2 { font-size: 26px; } }
+  .menu__from--second { display: none; }
   @media (max-width: 760px) { .menu { grid-template-columns: 1fr; } }
+  /* A last card on its own row fills the width, with its list in two columns */
+  @media (min-width: 761px) {
+    .menu__group--wide { grid-column: 1 / -1; }
+    .menu__group--wide .menu__head { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto; column-gap: 0; }
+    .menu__group--wide .menu__from--second { display: block; grid-column: 4; }
+    .menu__group--wide .menu__head h2 { grid-column: 1; }
+    .menu__group--wide ul { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; column-gap: 64px; }
+    .menu__group--wide .menu__from:not(.menu__from--second) { margin-right: 32px; }
+    .menu__group--wide .menu__from--second { margin-left: 32px; }
+  }
 </style>

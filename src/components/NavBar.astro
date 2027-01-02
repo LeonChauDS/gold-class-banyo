@@ -25,17 +25,17 @@ const path = Astro.url.pathname;
       {links.map((l) => (
         <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
       ))}
-      <a class="btn btn--yellow nav__book" href={bookHref} aria-current={path === bookHref ? 'page' : undefined}>Booking</a>
+      <a class="btn btn--yellow nav__book" href={bookHref} aria-current={path === bookHref ? 'page' : undefined}>Book now</a>
     </nav>
 
     <!-- Phone menu: a native disclosure, works without JavaScript -->
     <details class="nav__mobile">
-      <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
+      <summary aria-label="Menu"><span></span><span></span><span></span></summary>
       <nav aria-label="Mobile">
         {links.map((l) => (
           <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
         ))}
-        <a class="btn btn--yellow nav__book" href={bookHref}>Booking</a>
+        <a class="btn btn--yellow nav__book" href={bookHref}>Book now</a>
       </nav>
     </details>
   </div>
@@ -111,7 +111,11 @@ const path = Astro.url.pathname;
       list-style: none;
     }
     .nav__mobile summary::-webkit-details-marker { display: none; }
-    .nav__mobile summary span { display: block; height: 1.5px; width: 24px; background: var(--ink); margin: 0 auto; }
+    .nav__mobile summary span { display: block; height: 1.5px; width: 24px; background: var(--ink); margin: 0 auto; transition: transform 0.25s var(--ease), opacity 0.15s; }
+    /* Open: the three lines become a cross */
+    .nav__mobile[open] summary span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav__mobile[open] summary span:nth-child(2) { opacity: 0; }
+    .nav__mobile[open] summary span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
     .nav__mobile nav {
       position: absolute;
       top: 100%;

@@ -31,17 +31,36 @@ for (const path of pages) {
   });
 }
 
-test('Book now is visible above the fold', async ({ page, isMobile }) => {
+test('a booking button is on the first screen', async ({ page }) => {
   await page.goto('/');
-  const selector = isMobile ? '.mobile-book' : '.hero a[href="/book/"]';
-  await expect(page.locator(selector)).toBeInViewport();
+  await expect(page.locator('.hero a[href="/book/"]')).toBeInViewport();
 });
 
-test('top menu has a Booking button on every page', async ({ page, isMobile }) => {
+test('phone: floating Book now hides at the top and next to other booking buttons', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'phones only');
+  await page.goto('/');
+  const pill = page.locator('.mobile-book');
+  await expect(pill).toBeHidden();
+  await page.locator('.reviews h2').scrollIntoViewIfNeeded();
+  await expect(pill).toBeVisible();
+  await page.locator('.cta a[href="/book/"]').scrollIntoViewIfNeeded();
+  await expect(pill).toBeHidden();
+});
+
+test('gold lines draw when scrolled into view', async ({ page }) => {
+  await page.goto('/');
+  const rule = page.locator('.story [data-rule]');
+  await expect(rule).not.toHaveClass(/is-drawn/);
+  await page.locator('.story h2').scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 300);
+  await expect(rule).toHaveClass(/is-drawn/);
+});
+
+test('top menu has a Book now button on every page', async ({ page, isMobile }) => {
   test.skip(!!isMobile, 'desktop menu only');
   for (const path of ['/', '/services/', '/contact/']) {
     await page.goto(path);
-    await expect(page.locator('.nav__desktop a[href="/book/"]', { hasText: 'Booking' })).toBeVisible();
+    await expect(page.locator('.nav__desktop a[href="/book/"]', { hasText: 'Book now' })).toBeVisible();
   }
 });
 
@@ -69,9 +88,23 @@ test('services page lists every category with prices', async ({ page }) => {
   await expect(page.locator('.menu__price').first()).toHaveText(/\$\d+/);
 });
 
+test('contact page has directions and call buttons, and only one map', async ({ page }) => {
+  await page.goto('/contact/');
+  const actions = page.locator('main .actions');
+  await expect(actions.getByRole('link', { name: 'Get directions' })).toHaveAttribute('href', /google\.com\/maps\/dir/);
+  await expect(actions.getByRole('link', { name: 'Call us' })).toHaveAttribute('href', /^tel:\+61/);
+  await expect(page.locator('footer [data-map-src]')).toHaveCount(0);
+});
+
+test('gift cards page says how long cards last and has no floating Book now', async ({ page }) => {
+  await page.goto('/gift-cards/');
+  await expect(page.locator('main')).toContainText('at least 3 years');
+  await expect(page.locator('.mobile-book')).toHaveCount(0);
+});
+
 test('services page shows "From" at the top of every price column', async ({ page }) => {
   await page.goto('/services/');
-  await expect(page.locator('.menu__from')).toHaveCount(7);
+  await expect(page.locator('.menu__group .menu__from:first-of-type')).toHaveCount(7);
   await expect(page.locator('.menu__from').first()).toBeVisible();
 });
 

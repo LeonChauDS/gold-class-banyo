@@ -57,6 +57,12 @@ export const business = {
   },
 } as const;
 
+// Opens directions to the salon in Google Maps (the app on phones).
+export const directionsUrl =
+  'https://www.google.com/maps/dir/?api=1&destination=' +
+  encodeURIComponent('Gold Class Nails Banyo, 221 Tufnell Road, Banyo QLD 4014') +
+  `&destination_place_id=${business.google.placeId}`;
+
 export const bookHref = '/book/';
 
 // Phone text with non-breaking spaces, so the number never wraps across lines.
