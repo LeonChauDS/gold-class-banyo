@@ -6,11 +6,14 @@ import { business, bookHref, phoneText } from '../data/business';
 const a = business.address;
 // Break the address before the street number, so "221 Tufnell Road" stays on one line.
 const [shop, road] = a.street.split(/, (?=\d)/);
+// The Contact page has the full map already, and the Book page is the booking page.
+const showMap = Astro.url.pathname !== '/contact/' && !!business.mapEmbedUrl;
+const showBook = Astro.url.pathname !== bookHref;
 const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
-  <div class="container footer__grid">
+  <div class={`container footer__grid${showMap ? '' : ' footer__grid--no-map'}`}>
     <div class="footer__col" data-reveal>
       <Image src={logo} alt="Gold Class Nails Banyo" width={400} class="footer__logo" />
       <p>{shop},<br /><span class="footer__road">{road},</span><br />{a.suburb} {a.state} {a.postcode}<br />Australia</p>
@@ -30,7 +33,7 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="footer__col footer__actions" data-reveal style="--delay: 200ms">
-      <a class="btn btn--yellow" href={bookHref}>Book now</a>
+      {showBook && <a class="btn btn--yellow" href={bookHref}>Book now</a>}
       {business.giftCardUrl && (
         <div class="footer__giftwrap">
           <a class="btn btn--outline footer__gift" href="/gift-cards/">eGift cards</a>
@@ -56,16 +59,16 @@ const year = new Date().getFullYear();
       </div>
     </div>
 
-    <div class="footer__col footer__map" data-reveal style="--delay: 300ms">
-      {business.mapEmbedUrl && (
+    {showMap && (
+      <div class="footer__col footer__map" data-reveal style="--delay: 300ms">
         <button class="map-facade" type="button" data-map-src={business.mapEmbedUrl} aria-label="Show map of Gold Class Nails Banyo">
           <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#d9483b" /></svg>
           <span class="map-facade__name">Gold Class Nails Banyo</span>
           <span class="map-facade__addr">Banyo Retail Centre, 221 Tufnell Rd</span>
           <span class="map-facade__cta">Show map</span>
         </button>
-      )}
-    </div>
+      </div>
+    )}
   </div>
   <p class="footer__copy">© {year} Gold Class Nails Banyo. All rights reserved. Part of the Gold Class Nails family.</p>
 </footer>
@@ -90,6 +93,7 @@ const year = new Date().getFullYear();
     gap: 40px;
     align-items: start;
   }
+  @media (min-width: 961px) { .footer__grid--no-map { grid-template-columns: 1.2fr 1fr 0.9fr; } }
   .footer__logo { height: 50px; width: auto; margin: -5px 0 21px -6px; }
   .footer__col p { margin: 0 0 18px; }
   .footer__road { white-space: nowrap; }

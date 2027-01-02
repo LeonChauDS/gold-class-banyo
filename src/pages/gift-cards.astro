@@ -15,7 +15,8 @@ const occasions = ['Birthdays', 'Mother’s Day', 'Anniversaries', 'Bridal parti
 
 const details = [
   { title: 'Banyo salon only', text: 'Redeemable in person at Shop T3, Banyo Retail Centre, 221 Tufnell Road. Not valid at other Gold Class Nails locations.' },
-  { title: 'Sent by email in seconds', text: 'No posting, no waiting. Buy it now and the eGift card is delivered instantly by email.' },
+  // Square eGift cards don't expire. "At least 3 years" is true either way, and is the legal minimum in Australia.
+  { title: 'No rush to use it', text: 'Every eGift card is valid for at least 3 years from the day it is bought, so they can choose the perfect time.' },
   { title: 'Spend it on any treatment', text: 'Put it towards manicures, pedicures, gel, BIAB, extensions or nail art from our menu.' },
   { title: 'Questions?', text: `Call us on ${phoneText} or ask at the front desk to check a card or get help with your order.` },
 ];
@@ -26,6 +27,7 @@ const giftUrl = business.giftCardUrl;
 <BaseLayout
   title="eGift Cards"
   description="Buy a Gold Class Nails Banyo eGift card online. Delivered instantly by email and redeemable at our salon in Banyo Retail Centre, Brisbane."
+  hideMobileBook
 >
   <section class="section">
     <div class="container split">
