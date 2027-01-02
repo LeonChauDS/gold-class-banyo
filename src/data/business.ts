@@ -6,7 +6,7 @@ export const business = {
   name: 'Gold Class Nails Banyo',
   shortName: 'Gold Class Banyo',
   tagline: 'A boutique nail salon bringing Gold Class craft and care to Banyo, Brisbane.',
-  url: 'https://goldclassbanyo.com.au',
+  url: 'https://goldclassnailsbanyo.com.au',
 
   address: {
     street: 'Shop T3, Banyo Retail Centre, 221 Tufnell Road',

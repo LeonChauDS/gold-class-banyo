@@ -14,6 +14,7 @@ import whiteFrench from '../assets/gallery/white-french-almond.jpg';
 import pinkFrench from '../assets/gallery/pink-french-almond.jpg';
 import festive from '../assets/gallery/festive-red-white-almond.jpg';
 import lilacCartoon from '../assets/gallery/lilac-shimmer-cartoon-almond.jpg';
+import whiteStiletto from '../assets/gallery/white-french-stiletto.jpg';
 import tealFestive from '../assets/gallery/teal-festive-coffin.jpg';
 
 export type Photo = { src: ImageMetadata; alt: string };
@@ -32,6 +33,7 @@ export const photos = {
   christmas: { src: christmas, alt: 'Christmas nail art with Santa, a tree and wrapped presents on red and green nails' },
   leopard: { src: leopard, alt: 'Almond nails with chocolate leopard print and gold detail' },
   whiteFrench: { src: whiteFrench, alt: 'Long almond nails with a classic white French tip' },
+  whiteStiletto: { src: whiteStiletto, alt: 'Glossy pink stiletto nails with sharp white French tips' },
   pinkFrench: { src: pinkFrench, alt: 'Natural almond nails with soft pink French tips' },
   festive: { src: festive, alt: 'Red, white and black almond nails with hand-drawn festive details' },
   lilacCartoon: { src: lilacCartoon, alt: 'Lilac shimmer almond nails with a cartoon mouse accent nail on each hand' },
@@ -45,6 +47,7 @@ export const gallery: Photo[] = [
   photos.butterfly,
   photos.orangeFrench,
   photos.christmas,
+  photos.whiteStiletto,
   photos.lilacCartoon,
   photos.leopard,
   photos.burgundyCoffin,
