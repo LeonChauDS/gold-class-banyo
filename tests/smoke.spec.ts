@@ -221,7 +221,7 @@ test('footer keeps "221 Tufnell Road" on one line', async ({ page }) => {
 test('gallery shows every photo with a description, and no removed duplicates', async ({ page }) => {
   await page.goto('/gallery/');
   const imgs = page.locator('main .grid img');
-  await expect(imgs).toHaveCount(11);
+  await expect(imgs).toHaveCount(12);
   for (const alt of await imgs.evaluateAll((els) => els.map((e) => e.getAttribute('alt') ?? ''))) {
     expect(alt.length).toBeGreaterThan(10);
   }
