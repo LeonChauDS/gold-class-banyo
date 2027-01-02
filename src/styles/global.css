@@ -64,7 +64,7 @@ h3 { font-size: 26px; }
   text-transform: uppercase;
   margin: 0 0 22px;
 }
-.lead { font-size: 17px; color: var(--muted); max-width: 460px; }
+.lead { font-size: 17px; color: var(--muted); max-width: 460px; text-wrap: balance; }
 .center .lead { margin-left: auto; margin-right: auto; }
 .section--dark .lead { color: rgba(254, 247, 240, 0.8); }
 
@@ -107,7 +107,8 @@ h3 { font-size: 26px; }
 .btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
 
 /* Butter cards ("Why Choose Us") */
-.cards-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px 36px; }
+.cards-2 { display: grid; grid-template-columns: 1fr; gap: 28px 36px; max-width: 980px; margin: 0 auto; }
+@media (min-width: 701px) { .cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .card {
   background: var(--butter);
   border-radius: 10px;
@@ -160,12 +161,12 @@ h3 { font-size: 26px; }
    .reveal-ready to hide only what is further down until it scrolls in. */
 .reveal-ready [data-reveal]:not(.is-visible) {
   opacity: 0;
-  transform: translateY(40px);
+  transform: translateY(18px);
 }
 .reveal-ready [data-reveal='fade']:not(.is-visible) { transform: none; }
 .reveal-ready [data-reveal] {
-  transition: opacity 1s var(--ease), transform 1s var(--ease);
-  transition-delay: var(--delay, 0ms);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  transition-delay: calc(var(--delay, 0ms) * 0.5);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -186,4 +187,11 @@ h3 { font-size: 26px; }
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Phones: less empty space at the top of the inner pages */
+@media (max-width: 760px) {
+  .section.intro { padding: 44px 0 52px; }
+  .mobile-book { transition: transform 0.35s var(--ease), opacity 0.25s, visibility 0s; }
+  .mobile-book.is-away { transform: translateY(90px); opacity: 0; visibility: hidden; transition-delay: 0s, 0s, 0.35s; }
 }

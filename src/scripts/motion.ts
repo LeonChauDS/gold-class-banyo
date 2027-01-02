@@ -85,3 +85,26 @@ if (!reduce && parallaxEls.length) {
   window.addEventListener('resize', onScroll);
   update();
 }
+
+// 4. Gold lines draw themselves once they are well inside the screen.
+const rules = Array.from(document.querySelectorAll<HTMLElement>('[data-rule]'));
+const drawn = new IntersectionObserver((entries) => {
+  for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-drawn'); drawn.unobserve(e.target); }
+}, { rootMargin: '0px 0px -18% 0px' });
+rules.forEach((r) => (reduce ? r.classList.add('is-drawn') : drawn.observe(r)));
+
+// 5. Phones: the floating "Book now" steps aside whenever another booking button is on screen.
+const floating = document.querySelector<HTMLElement>('.mobile-book');
+if (floating) {
+  const others = Array.from(document.querySelectorAll<HTMLElement>('main a[href="/book/"], footer a[href="/book/"]'));
+  const seen = new Set<Element>();
+  const watch = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+    place();
+  });
+  // Also hidden at the very top, so it never covers the first lines of a page.
+  const place = () => floating.classList.toggle('is-away', seen.size > 0 || window.scrollY < 200);
+  window.addEventListener('scroll', place, { passive: true });
+  place();
+  others.forEach((o) => watch.observe(o));
+}

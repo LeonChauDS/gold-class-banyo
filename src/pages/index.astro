@@ -36,15 +36,18 @@ const signature = [
 >
   <!-- Hero -->
   <section class="hero">
-    <div class="hero__strip" aria-hidden="true"></div>
     <div class="hero__text">
       <div class="hero__rule"><GoldRule /></div>
       <p class="hero__eyebrow" data-reveal>Banyo · Brisbane</p>
       <h1 data-reveal>Gold <br />Class <br />Nails <br />Banyo</h1>
       <p class="hero__lead" data-reveal style="--delay: 150ms">A boutique neighbourhood nail sanctuary in Banyo, Brisbane. We offer unhurried, quiet luxury services including manicures, pedicures, and hand-painted nail art.</p>
+      <p class="hero__drink" data-reveal style="--delay: 200ms">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 4h14l-1.6 15.2a2 2 0 0 1-2 1.800H8.600a2 2 0 0 1-2-1.800zM5.700 10h12.600M13 10l2.600-8H18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        Complimentary drink with your service
+      </p>
       <div class="btn-row" data-reveal style="--delay: 300ms">
-        <a class="btn btn--yellow" href={bookHref}>Book Appointment</a>
-        <a class="btn btn--yellow" href="/services/">Our Services</a>
+        <a class="btn btn--yellow" href={bookHref}>Book now</a>
+        <a class="btn btn--outline" href="/services/">Our services</a>
       </div>
     </div>
     <div class="hero__photo frame" data-reveal="fade">
@@ -69,7 +72,7 @@ const signature = [
         ))}
       </div>
       <div class="signature__more" data-reveal>
-        <a class="btn btn--outline" href={bookHref}>Book a visit<span class="sr-only"> for a signature service</span></a>
+        <a class="btn btn--outline" href={bookHref}>Book now<span class="sr-only"> for a signature service</span></a>
       </div>
     </div>
   </section>
@@ -126,15 +129,18 @@ const signature = [
   /* Hero: brown strip, big stacked headline, shop front photo on the right */
   .hero {
     display: grid;
-    grid-template-columns: 56px minmax(0, 1fr) minmax(0, 62.5%);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 62.5%);
     max-width: 1440px;
     min-height: min(46.875vw, 675px);
     margin: 0 auto;
   }
-  .hero__strip { background: var(--brown); }
-  .hero__text { align-self: center; padding: 48px 32px 48px clamp(28px, 4vw, 56px); position: relative; }
+  .hero__text { align-self: center; padding: 48px 32px 48px max(32px, calc((min(100vw, 1440px) - 1200px) / 2 + 32px)); position: relative; }
+  .hero__drink { display: flex; align-items: center; gap: 10px; margin: 0 0 26px; font-size: 15px; font-weight: 500; color: var(--brown-text); }
+  .hero__drink svg { flex: none; }
+  .hero .btn { min-height: 46px; }
+  .hero .btn--outline { font-size: 14px; letter-spacing: 0; text-transform: none; }
   .hero__text h1 { font-size: clamp(48px, 5.6vw, 80px); line-height: 1.02; margin-bottom: 24px; }
-  .hero__lead { max-width: 340px; margin: 0 0 26px; font-size: 15px; }
+  .hero__lead { max-width: 340px; margin: 0 0 18px; font-size: 15px; }
   .hero__photo { border-radius: 0; position: relative; }
   /* Line up with the left edge, so the "G" of the wall sign is never cut off on narrower screens */
   .hero__photo :global(img) { position: absolute; inset: 0; object-position: left center; will-change: transform; }
@@ -172,6 +178,12 @@ const signature = [
     .story__text > div { grid-column: 1 / -1; }
   }
 
+  /* Computers: the service photo leans in slightly as the mouse moves over it */
+  .signature__img :global(img) { transition: transform 0.7s var(--ease); }
+  @media (hover: hover) { .signature__item:hover .signature__img :global(img) { transform: scale(1.04); } }
+  @keyframes hero-zoom { from { transform: scale(1.1); } to { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .hero__photo :global(img) { animation: none !important; } }
+
   .art__more { display: flex; justify-content: flex-end; margin-top: 40px; }
 
   .cta h2 { color: var(--cream); margin-bottom: 18px; }
@@ -180,8 +192,7 @@ const signature = [
   @media (max-width: 900px) {
     /* Tablets and phones: the shop front photo on top (so the sign stays readable), text underneath */
     .hero { display: flex; flex-direction: column; min-height: 0; }
-    .hero__strip { display: none; }
-    .hero__photo :global(img) { transform: none !important; }
+    .hero__photo :global(img) { animation: hero-zoom 9s cubic-bezier(0.2, 0.6, 0.2, 1) both; transform-origin: 50% 0; }
     .hero__photo { order: -1; width: 100%; aspect-ratio: 4 / 3; }
     .hero__rule { display: block; position: absolute; top: 0; left: 0; right: 0; }
     .hero__text { align-self: stretch; padding: 52px 32px 24px; }
@@ -195,11 +206,15 @@ const signature = [
 
   /* Phones: each signature menu becomes a compact row, small photo on the left */
   @media (max-width: 600px) {
-    .hero__photo { aspect-ratio: 39 / 40; }
+    .hero__photo { aspect-ratio: 6 / 5; }
     .hero__photo :global(img) { object-position: 53% top; }
-    .hero__text { padding: 44px 24px 0; }
-    .hero .btn-row { flex-direction: column; gap: 12px; }
-    .hero .btn-row .btn { min-height: 48px; font-size: 15px; }
+    /* Name, then the buttons, so "Book now" is on the first screen without covering anything */
+    .hero__text { padding: 32px 24px 0; display: flex; flex-direction: column; }
+    .hero .btn-row { order: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 2px 0 24px; }
+    .hero .btn-row .btn { min-width: 0; min-height: 48px; padding-left: 12px; padding-right: 12px; }
+    .hero__lead { order: 2; }
+    .hero__drink { order: 3; margin-bottom: 0; }
+    .hero__text h1 { margin-bottom: 18px; }
     .signature__grid { grid-template-columns: 1fr; gap: 24px; }
     .signature__item {
       display: grid;
