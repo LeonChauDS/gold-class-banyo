@@ -6,7 +6,7 @@ import Carousel from '../components/Carousel.astro';
 import Reviews from '../components/Reviews.astro';
 import GiftCards from '../components/GiftCards.astro';
 import { business, bookHref } from '../data/business';
-import { heroPhoto, gallery, photos, salon } from '../data/gallery';
+import { gallery, photos, salon } from '../data/gallery';
 
 const signature = [
   {
@@ -97,7 +97,7 @@ const signature = [
     <div class="container">
       <h2 class="center section-title" data-reveal>The Art of Hands</h2>
       <div data-reveal style="--delay: 120ms">
-        <Carousel photos={[heroPhoto, ...gallery]} />
+        <Carousel photos={gallery} />
       </div>
       <div class="art__more" data-reveal>
         <a class="btn btn--dark" href="/gallery/">View more<span class="sr-only"> nail art in the gallery</span></a>
